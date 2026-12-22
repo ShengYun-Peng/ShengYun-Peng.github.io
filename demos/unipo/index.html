@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>UniPO training explorer</title>
+  <link rel="stylesheet" href="dist/explorer.css">
+  <link rel="stylesheet" href="embed.css">
+</head>
+<body id="unipo">
+  <!-- UniPO by Cho, Greenhalgh, Bodea, Peng and Chau. See _scripts/unipo/build.sh. -->
+  <script type="module">
+    import './dist/explorer.js';
+
+    // In the two-column layout the left column has an intrinsic height. Let
+    // its metric rows size the frame, while the step inspector scrolls inside.
+    const frame = window.frameElement;
+    if (frame) {
+      const column = document.querySelector('.radial-left');
+      const desktop = matchMedia('(min-width: 900px)');
+      const fit = () => {
+        frame.style.height = desktop.matches ? Math.ceil(column.getBoundingClientRect().height) + 'px' : '';
+      };
+      new ResizeObserver(fit).observe(column);
+      desktop.addEventListener('change', fit);
+    }
+  </script>
+  <noscript><a href="https://poloclub.github.io/unipo/">Open UniPO</a></noscript>
+</body>
+</html>

@@ -1,0 +1,54 @@
+--- a/src/lib/ui/RunRail.svelte
++++ b/src/lib/ui/RunRail.svelte
+@@ -48,17 +48,13 @@
+         const tr = toBtn.getBoundingClientRect();
+         skipBox = { w: cRect.width, h: cRect.height };
+
+-        // Start: same point as the GRPO→DAPO connector dot (GRPO bottom + 2.5).
+-        const startX = fr.left - cRect.left + fr.width / 2;
+-        const startY = fr.bottom - cRect.top + 2.5;
+-        // End: top-center of DR.GRPO.
+-        const endX = tr.left - cRect.left + tr.width / 2;
+-        const endY = tr.top - cRect.top;
+-        // Curve control: bulge slightly past the buttons (skip-arrow is z-index:2).
+-        const ctrlX = fr.right - cRect.left + 12;
+-        const c1y = startY + (endY - startY) * 0.25;
+-        const c2y = endY - (endY - startY) * 0.25;
+-        skipPath = `M ${startX} ${startY} C ${ctrlX} ${c1y}, ${ctrlX} ${c2y}, ${endX} ${endY}`;
++        // Leave the GRPO and Dr.GRPO buttons horizontally. Keep the entire
++        // curve in the right gutter, including its arrowhead, clear of DAPO.
++        const right = fr.right - cRect.left;
++        const y1 = fr.top - cRect.top + fr.height / 2;
++        const y2 = tr.top - cRect.top + tr.height / 2;
++        const bend = right + 22;
++        skipPath = `M ${right + 2} ${y1} C ${bend} ${y1}, ${bend} ${y2}, ${right + 3} ${y2}`;
+     }
+
+     $effect(() => {
+@@ -147,7 +143,7 @@
+         {#if skipPath}
+             <svg
+                 class="skip-arrow"
+-                width={skipBox.w + 32}
++                width={skipBox.w}
+                 height={skipBox.h}
+                 aria-hidden="true"
+             >
+@@ -188,7 +184,7 @@
+         display: flex;
+         flex-direction: column;
+         align-items: stretch;
+-        padding: $sp-5 $sp-4 $sp-4;
++        padding: $sp-5 26px $sp-4 $sp-3;
+         gap: $sp-3;
+         background: #f4f5f7;
+         border-left: 1px solid $c-line;
+@@ -254,7 +250,7 @@
+         background: $c-surface;
+         border: 1px solid $c-line;
+         border-radius: $radius-md;
+-        padding: $sp-2 $sp-3;
++        padding: $sp-2;
+         display: flex;
+         align-items: center;
+         justify-content: center;

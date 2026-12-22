@@ -50,7 +50,7 @@
       overflow: hidden;
       border: 1px solid $border-color;
       border-radius: 12px;
-      // UniPO stacks its metrics below the rings at iframe widths under 900px.
+      // Keep narrow windows in UniPO's single-column mode (under 900px).
       @media (max-width: 999px) {
         max-width: 900px;
         margin-inline: auto;
@@ -66,9 +66,8 @@
       width: 100%;
       border: 0;
       height: clamp(560px, 85svh, 860px);
-      // Desktop metrics are anchored to the bottom. Leave room for PPO's
-      // extra rows as well as the full-width chart and its run header.
-      @media (min-width: 1000px) { height: 1060px; }
+      // Reserve space while the desktop explorer measures its content.
+      @media (min-width: 1000px) { height: 820px; }
     }
   }
 }

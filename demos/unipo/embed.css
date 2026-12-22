@@ -1,0 +1,92 @@
+/* Scoped to this iframe. Use the same scale and baseline for both panes. */
+#unipo {
+  --title: clamp(22px, 2.25vw, 27px);
+  --inset: clamp(16px, 2vw, 24px);
+}
+
+#unipo .run-header {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 18px var(--inset) 12px;
+}
+
+#unipo .run-header .title,
+#unipo .step-header .number {
+  font-size: var(--title);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+#unipo .run-header .meta {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 14px;
+  background: none;
+  backdrop-filter: none;
+  padding: 0;
+}
+
+#unipo .run-header dd { overflow-wrap: anywhere; }
+#unipo .step-header { padding-block: 18px; }
+#unipo .step-header .title-row { flex-wrap: wrap; gap: 8px; }
+#unipo .step-header .meta { text-wrap: pretty; }
+#unipo .control-title,
+#unipo .detail-panel .label.overline,
+#unipo .detail-panel .label.strong { font-size: clamp(17px, 1.65vw, 19px); }
+#unipo .obj-label-row { gap: 6px 8px; }
+#unipo .rail .run-btn { font-weight: 500; }
+
+/* Keep the controls in flow, even when the number of metric chips changes. */
+#unipo .radial-chart-container { height: auto; gap: 8px; }
+#unipo .chart-area { flex: none; padding: 0 var(--inset); }
+#unipo .radial-chart-svg { width: 100%; max-height: none; }
+#unipo .control-bar {
+  position: static;
+  width: 100%;
+  padding: 0 var(--inset) 20px;
+  backdrop-filter: none;
+  background: none;
+}
+
+@media (min-width: 900px) {
+  #unipo .radial-left { align-self: start; padding: 0; }
+  #unipo .chart-wrap { flex: none; }
+  #unipo .radial-chart-svg { max-width: 490px; }
+  #unipo .radial-right { min-width: 0; }
+  #unipo .detail-panel { padding-right: var(--inset); }
+  #unipo .objectives { padding-right: 0; }
+  #unipo .rail .run-btn { font-size: 14px; }
+
+  /* Honor the resizable explainer's bounds on first open and window resize,
+     too. The original view only clamps its width while dragging. */
+  #unipo .radial-layout.explainer-open {
+    --arc: calc(var(--radial-frac) * 100% / 3.5);
+    --panel: clamp(320px, 100% - var(--arc) - var(--step-min), var(--explainer-w));
+    grid-template-columns: var(--arc) calc(100% - var(--arc) - var(--panel)) var(--panel);
+  }
+  #unipo .algorithm-explainer > .head { right: 48px; padding: 16px 0 0 8px; }
+  #unipo .algorithm-explainer > .head .title-row { flex-wrap: wrap; row-gap: 6px; }
+  #unipo .algorithm-explainer > .head .title { font-size: 20px; }
+}
+
+@media (max-width: 399px) {
+  #unipo { --inset: 12px; --title: clamp(20px, 6.8vw, 22px); }
+  #unipo .rail { padding-inline: 6px; }
+  #unipo .rail .runs { gap: 3px; }
+  #unipo .rail .run-btn { padding-inline: clamp(2px, 6vw - 15px, 7px); }
+  #unipo .run-header .meta { gap: 4px 6px; }
+  #unipo .run-header dt, #unipo .run-header dd { font-size: 13px; }
+  #unipo .chart-area { padding-inline: 6px; }
+  #unipo .metric-chips .chip { font-size: 14px; padding-inline: 7px; }
+}
+
+@media (min-width: 320px) and (max-width: 355px) {
+  #unipo .run-header .meta { grid-template-columns: 70px minmax(0, 1fr); align-items: center; }
+  #unipo .run-header dt { white-space: normal; }
+}
+
+@media (max-width: 319px) {
+  #unipo .run-header .meta { grid-template-columns: 1fr; gap: 6px; }
+  #unipo .run-header .row { display: block; }
+}
