@@ -1,6 +1,7 @@
 ---
 layout: home
 title: Home
+image: /images/2026-phd-square.webp
 redirect_from: /about/
 ---
 
@@ -43,7 +44,7 @@ redirect_from: /about/
 		</div>
 		<div id="intro-sidebar">
 			<div id="intro-image-wrapper">
-				<img id="intro-image" src="/images/2022-square.jpg" width="1278" height="1278" alt="Anthony Peng" fetchpriority="high">
+				<img id="intro-image" src="{{ page.image | relative_url }}" width="1254" height="1254" alt="Anthony Peng" fetchpriority="high">
 			</div>
 			<div id="intro-title-socials">
 				{% for link in site.data.social-links %}
