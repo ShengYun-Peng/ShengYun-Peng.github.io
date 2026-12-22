@@ -13,13 +13,15 @@ main, header, footer {
 // Mobile grid
 @media screen and (max-width:$mobile) {
 	main, header, footer {
-		grid-template-columns: [screen-start] 8px [page-start kicker-start text-start gutter-start middle-start] repeat(8, 1fr) [text-end page-end gutter-end kicker-end middle-end] 8px [screen-end];
+		grid-template-columns: [screen-start] 8px [page-start kicker-start text-start gutter-start middle-start] repeat(8, minmax(0, 1fr)) [text-end page-end gutter-end kicker-end middle-end] 8px [screen-end];
 		grid-column-gap: 0.5rem;
 	}
 }
 
 main > * {
 	grid-column: text;
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 // Sizes

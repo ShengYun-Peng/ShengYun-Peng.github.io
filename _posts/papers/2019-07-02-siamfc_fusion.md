@@ -6,7 +6,7 @@ id: Fusion
 
 # cover
 feature-title: "Object Fusion Tracking Based on Visible and Infrared Images Using Fully Convolutional Siamese Networks"
-feature-description: Xingchen Zhang, Ping Ye, Dan Qiao, Junhao Zhao, <b> ShengYun Peng </b>, Gang Xiao
+feature-description: Xingchen Zhang, Ping Ye, Dan Qiao, Junhao Zhao, <b>ShengYun Peng</b>, Gang Xiao
 image: /images/featured/19_siamfc-fusion.png
 featured: false
 feature-order: 201907
@@ -24,9 +24,11 @@ authors:
   - Gang Xiao
 pdf: /papers/19_Fusion.pdf
 figure: /images/papers/19_Fusion.png
+figure-alt: "Tracking success and precision curves for SiamFC models using different combinations of visible and infrared channels."
+figure-width: 2604
+figure-height: 1060
 selected: false
 type: conference
-doi: ""
 bibtex: |-
 
   @INPROCEEDINGS{9011253,
@@ -34,7 +36,7 @@ bibtex: |-
     author={Zhang, Xingchen and Ye, Ping and Qiao, Dan and Zhao, Junhao and Peng, Shengyun and Xiao, Gang},
     booktitle={2019 22nd International Conference on Information Fusion (FUSION)},
     year={2019},
-    pages={1-8},
+    pages={1--8},
   }
 ---
 Visual tracking is of great importance and thus has attracted a lot of interests in 

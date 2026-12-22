@@ -1,0 +1,49 @@
+<section class="method">
+  <h2>{{ study.method }}</h2>
+  <p>{{ study.explanation }}</p>
+
+  {% if study.movie %}
+    <figure class="motion">
+      {% include project/movie.html clip=study.movie description=study.description %}
+      <figcaption>{{ study.description }} · PhD defense</figcaption>
+    </figure>
+  {% endif %}
+
+  {% if study.steps %}
+    <ol class="steps">
+      {% for step in study.steps %}
+        <li>
+          <h3>{{ step[0] }}</h3>
+          <p>{{ step[1] }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+
+  {% if page.demo %}
+    <div class="live-demo" id="live-demo">
+      <a href="{{ page.demo }}" target="_blank" rel="noopener">Open UniPO in a new tab</a>
+      <span class="pan-hint">Scroll sideways inside the demo to explore the full workspace.</span>
+      <div id="demo-panel">
+        <iframe src="{{ page.demo }}" title="UniPO interactive training explorer" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+    <details class="original">
+      <summary>Explore the annotated interface from the paper</summary>
+      {% include project/figure.html %}
+    </details>
+  {% else %}
+    {% include project/figure.html %}
+  {% endif %}
+</section>
+
+{% if study.insights %}
+  <section class="lessons">
+    <h2>{{ study.takeaway }}</h2>
+    <div class="observations">
+      {% for insight in study.insights %}
+        <div><h3>{{ insight[0] }}</h3><p>{{ insight[1] }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}

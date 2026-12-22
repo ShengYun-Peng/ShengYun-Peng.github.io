@@ -1,0 +1,52 @@
+name: Video VLMs
+question: Should a video model watch
+focus: more frames?
+intro: Every extra frame costs compute. We studied when to spend it on <strong>more frames, finer detail or a larger language model.</strong>
+control: Measured video model configuration
+examples:
+  - label: 1B model
+    frames: 26
+    columns: 7
+    tokens: 256
+    total: "6,656"
+    score: "54.2"
+    cost: 30
+  - label: 7.5B model
+    frames: 15
+    columns: 5
+    tokens: 25
+    total: "375"
+    score: "57.8"
+    cost: 15
+caption: Illustrative frames from LongVideoBench · Scores averaged over eight tasks after training on 2M examples.
+method: Tracking a jacket and reading handwriting
+explanation: To follow a jacket across a long video, a model needs to see moments far apart. To read small handwriting, it needs enough detail in a single frame. The best use of the same compute budget changes with the question.
+movie: video-tasks
+description: Two examples from LongVideoBench and Perception Test show the trade-off between time coverage and spatial detail.
+takeaway: What the measurements tell us
+insights:
+  - [A larger model can cost less, "In the pair above, the 7.5B model used fewer frames and fewer tokens per frame. It scored 3.6 points higher at half the inference cost."]
+  - [The best allocation moves, 'We varied language model size, frames and tokens per frame together. Our fitted curves favor more visual input as training data grows at a fixed inference budget. <a href="https://arxiv.org/pdf/2505.18855#page=5">See the compute sweeps</a>']
+
+regions:
+  - label: Model size
+    box: [0, 0, 31, 100]
+    title: How big should the language model be?
+    text: Each dot represents a trained model. Follow a column upward to vary model size at a fixed data budget. Larger models helped, with diminishing gains.
+    measure: Fixed visual input in this sweep
+    values: [[Frames, 32], [Tokens per frame, 196]]
+    ref: [Figure 1, 5]
+  - label: Frames
+    box: [31, 0, 30, 100]
+    title: Sample more moments
+    text: Moving up this plot adds frames. It helps when an event is easy to miss between samples. The horizontal axis changes the number of training examples.
+    measure: Held fixed in this sweep
+    values: [[Model size, 7.5B], [Tokens per frame, 196]]
+    ref: [Figure 1, 5]
+  - label: Tokens per frame
+    box: [61, 0, 39, 100]
+    title: Look more closely at each moment
+    text: More visual tokens preserve finer spatial detail. Each contour traces a similar average score across combinations of training data and tokens per frame.
+    measure: Held fixed in this sweep
+    values: [[Model size, 7.5B], [Frames, 32]]
+    ref: [Figure 1, 5]

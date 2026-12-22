@@ -1,21 +1,20 @@
 ---
-layout: paper
+layout: project
 categories: papers
 permalink: papers/veriworld
 id: veriworld
 
 # cover
 feature-title: "VeriWorld: A Verifiable Visual SWE-Bench for Spatial Reasoning in 3D Environments"
-feature-description: Yan Zheng, <b> ShengYun Peng </b>, Xuyao Liang, Xiaoyan Cong, Nuo Chen, Bangya Liu, Zihan Wang, Wenyan Cong, Zhiwen Fan, Zhangyang Wang
+feature-description: Yan Zheng, <b>ShengYun Peng</b>, Xuyao Liang, Xiaoyan Cong, Nuo Chen, Bangya Liu, Zihan Wang, Wenyan Cong, Zhiwen Fan, Zhangyang Wang
 image: /images/featured/26_veriworld.png
 featured: true
 feature-order: 20260925
-coming-soon: true
 venue: NeurIPS Evaluations & Datasets Track
 year: 2026
-award: 
-award-link: 
-code: 
+pdf: https://arxiv.org/abs/2611.30226
+code: https://github.com/VITA-Group/VeriWorld
+data: https://huggingface.co/datasets/yanyanzheng96/VeriWorld
 
 # content
 title: "VeriWorld: A Verifiable Visual SWE-Bench for Spatial Reasoning in 3D Environments"
@@ -31,6 +30,9 @@ authors:
   - Zhiwen Fan
   - Zhangyang Wang
 figure: /images/papers/26_veriworld.png
+figure-alt: "VeriWorld builds a 3D scene from a formal task and checks an agent’s actions under three input conditions."
+figure-width: 3742
+figure-height: 1717
 caption: "VeriWorld evaluation pipeline. Each task is defined by a Lean 4 specification (a correctness predicate and a solvability proof) and a Python instance generator that mirrors the same logic, mapping a random seed to instance parameters. These parameters drive scene setup in Unreal Engine 5, which provides causal grounding through physics and rendering, plus a game-runtime bridge for in-process code execution. A VLM agent then interacts in a closed step loop: each call receives a screenshot and action log, emits thoughts, actions, and updated knowledge, and executes the actions in UE5; the new screenshot and log feed back as input for up to T rounds."
 selected: false
 type: conference

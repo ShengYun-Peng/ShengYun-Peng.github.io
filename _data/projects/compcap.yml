@@ -1,0 +1,85 @@
+name: CompCap
+question: What gets lost in a
+focus: simple caption?
+intro: A chart, a collage and a snippet of code need different kinds of captions. We built <strong>118,000 image–caption pairs</strong> to teach models how the parts of an image fit together.
+control: Browse the six image types in CompCap
+examples:
+  - label: Collage
+    image: collage
+    count: 50K
+    detail: Three close-ups run down the left. A larger photo on the right brings the fruit together in a white bowl.
+  - label: Text
+    image: text
+    count: 37K
+    detail: A note in front of a glass vase of roses reads “Blossoming into your dream space.”
+  - label: Chart
+    image: chart
+    count: 22K
+    detail: The gray slice labeled “tea” takes up 34.3% of the ring. The green “copy” slice comes next at 26.4%.
+  - label: Diagram
+    image: diagram
+    count: 3K
+    detail: The browser connects to Kibana. The application talks directly to Elasticsearch, which also connects to Kibana.
+  - label: Table
+    image: table
+    count: 4K
+    detail: Read across the high-income row. Liquid fuel contributes 53.65%, more than either of the other two fuel types.
+  - label: Code
+    image: code
+    count: 2K
+    detail: The first function rolls a die. The second calls it repeatedly and adds up the results.
+caption: Sample images from
+reference: [Figures 22–27, 35]
+method: What a useful caption needs to say
+explanation: A list of objects leaves out the layout of a collage, the direction of a connection and the relationship between values. We generate the image and its caption together, using the source layout, text or code to describe these relationships.
+figure: Six sources of composite images and the effect of including their captions in training.
+result_title: What changes with the same data budget?
+setup: For each model size we kept the architecture and total training set size fixed. We changed the mix of examples to include CompCap, then evaluated the models on 11 benchmarks.
+compare: Model size
+metrics: [[Average, 11 benchmarks], [ChartQA, Score]]
+results:
+  - label: 4B
+    rows: [[xGen-MM, "57.2", "54.8"], [CompCap, "58.9", "57.4", true]]
+    finding: The 4B model gained 1.7 points on average and 2.6 points on ChartQA.
+  - label: 7B
+    rows: [[LLaVA-NeXT, "62.5", "63.5"], [CompCap, "64.5", "68.9", true]]
+    finding: The average rose by 2 points. ChartQA gained 5.4 points, while SEEDBench slipped from 71.2 to 70.5.
+  - label: 13B
+    rows: [[LLaVA-NeXT, "65.6", "68.5"], [CompCap, "68.5", "73.9", true]]
+    finding: The 13B model gained 2.9 points on average, the largest mean improvement among these three sizes.
+source: [Table 2a, 7]
+note: LLaVA-NeXT uses Vicuna at 7B and 13B. Higher is better.
+
+regions:
+  - label: Data mix
+    box: [0, 0, 41, 60]
+    title: Six ways to combine visual information
+    text: Collages and image–text pairs account for most of the dataset. Charts, diagrams, tables and code teach the model to read structured relationships.
+    measure: CompCap-118K
+    values: [[Collage, 50K], [Image–text, 37K], [Other four types, 31K]]
+    ref: [Table 1, 6]
+  - label: Sample pairs
+    box: [41, 0, 59, 60]
+    title: Where do the captions come from?
+    text: We use the layout, text or code behind each image to describe relationships. Compare the chart description with the caption of the diagram.
+    measure: Structured examples
+    values: [[Chart, 22K], [Table, 4K], [Diagram, 3K], [Code, 2K]]
+    ref: [Table 1, 6]
+  - label: 4B results
+    box: [0, 60, 25, 40]
+    title: A gain on web pages
+    text: With the same number of training examples, the 4B model gained 5.2 points on WebSRC. Its average rose by 1.7 points.
+    measure: xGen-MM → CompCap
+    values: [[WebSRC, "50.6 → 55.8"], [ChartQA, "54.8 → 57.4"], [Mean, "57.2 → 58.9"]]
+  - label: 7B results
+    box: [25, 60, 26, 40]
+    title: Which tasks gained the most?
+    text: ChartQA showed a particularly large gain. Results on some natural-image tasks moved in the other direction.
+    measure: LLaVA-NeXT → CompCap
+    values: [[ChartQA, "63.5 → 68.9"], [SEEDBench, "71.2 → 70.5"], [Mean, "62.5 → 64.5"]]
+  - label: 13B results
+    box: [51, 60, 25, 40]
+    title: The largest average gain
+    text: All eleven scores improved for the 13B model. The biggest change came on LLaVABench.
+    measure: LLaVA-NeXT → CompCap
+    values: [[LLaVABench, "77.1 → 83.4"], [ChartQA, "68.5 → 73.9"], [Mean, "65.6 → 68.5"]]

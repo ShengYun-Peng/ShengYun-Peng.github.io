@@ -1,0 +1,9 @@
+<div class="filmstrip" aria-hidden="true" style="--columns: {{ example.columns }}; --frames: {{ example.frames }}; --footage: url('/images/projects/frames-{{ example.frames }}.webp')">
+  {% for frame in (1..example.frames) %}<span style="--frame: {{ forloop.index0 }}"></span>{% endfor %}
+</div>
+<p class="cue">{{ example.frames }} frames × {{ example.tokens }} tokens per frame</p>
+<div class="readout"><strong>{{ example.total }}</strong><span>visual tokens</span></div>
+<div class="outcomes">
+  <p><strong>Inference</strong>{{ example.cost }} TFLOPs</p>
+  <p><strong>Average score</strong>{{ example.score }}</p>
+</div>

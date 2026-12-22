@@ -3,6 +3,7 @@ layout: paper
 categories: papers
 permalink: papers/anchor-free-tracking
 id: anchor-free-tracking
+redirect_from: /papers/anchor-free
 title: "Accurate Anchor Free Tracking"
 authors:
   - ShengYun Peng
@@ -16,6 +17,9 @@ featured: false
 selected: false
 pdf: https://arxiv.org/abs/2006.07560
 figure: /images/papers/20_anchor-free-tracking.png
+figure-alt: "Bounding boxes compare the AFSN and SiamRPN trackers when similar objects appear near the target."
+figure-width: 1232
+figure-height: 812
 caption: "Figure 1. AFSN and SiamRPN tracking comparisons under similar-object interference, illumination changes, and unusual object aspect ratios."
 bibtex: |-
   @article{peng2020accurate,

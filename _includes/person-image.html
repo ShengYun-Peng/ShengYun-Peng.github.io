@@ -1,10 +1,5 @@
-{% assign data = site.data.people[include.person] %}
-{% if data.picture %}
-    <!-- <a href="{{ data.url }}"> -->
-        <img src="/images/people/{{ data.picture }}" class="author-image">
-    <!-- </a> -->
-{% else %}
-    <!-- <a href="{{ data.url }}"> -->
-        <img src="/images/people/person.png" class="author-image">
-    <!-- </a> -->
-{% endif %}
+{% assign photo = site.data.people[include.person].picture | default: 'person.png' %}
+{% assign photo_name = photo | split: '.' | first %}
+{% assign thumb = '/images/previews/160/' | append: photo_name | append: '.webp' %}
+{% assign small_photo = site.static_files | where: 'path', thumb | first %}
+<img src="{% if small_photo %}{{ thumb }}{% else %}/images/people/{{ photo }}{% endif %}" width="80" height="80" class="author-image" alt="" decoding="async">

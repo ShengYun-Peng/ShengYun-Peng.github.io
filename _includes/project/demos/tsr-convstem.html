@@ -1,0 +1,5 @@
+<button type="button" data-inspect="{{ example.label }} · {{ example.prediction | escape }}" aria-label="Enlarge {{ example.label }} attention map" aria-haspopup="dialog">
+  <img class="attention" src="/images/projects/attention-{{ example.image }}.webp" width="791" height="790" alt="{{ example.detail | escape }}">
+</button>
+<h3><code>{{ example.prediction }}</code></h3>
+<p class="cue">{{ example.detail }}</p>

@@ -1,0 +1,5 @@
+<div class="switch" role="group" aria-label="{{ include.label | escape }}" hidden>
+  {% for choice in include.choices %}
+    <button type="button" aria-controls="{{ include.prefix }}-{{ forloop.index }}">{{ choice.label }}</button>
+  {% endfor %}
+</div>

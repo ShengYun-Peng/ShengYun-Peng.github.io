@@ -1,13 +1,17 @@
 ---
 layout: page
+published: false
 title: Projects
+description: Research projects by Anthony Peng and collaborators in AI safety, machine learning, computer vision, and visualization.
 permalink: projects/
+jsarr:
+- js/covers.js
 ---
 
 <!-- Things I do, including research, academic course projects, and miscellaneous interests. -->
 
 <div style="height: 4rem"></div>
-<h2 class="feature-title l-middle"> Research Projects </h2>
+<h1 class="feature-title l-middle">Research Projects</h1>
 <div style="height: 1rem"></div>
 <div class="cover-wrapper cover-wrapper-1-col l-page">
 	{% assign sortedPublications = site.categories.papers | sort: 'feature-order' | reverse %}

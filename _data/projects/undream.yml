@@ -1,0 +1,65 @@
+name: UNDREAM
+question: Does a vision model still see the car
+focus: after dark?
+intro: We connect a driving simulator to a differentiable renderer to study how <strong>lighting, weather and viewpoint</strong> affect what a detector sees.
+control: Change the scene conditions
+examples:
+  - label: Rain
+    image: rain
+    detail: Rain and mist soften the outlines of the buildings and trees.
+  - label: Night
+    image: night
+    detail: Street lamps light the intersection, while most of the park road falls into shadow.
+  - label: Sun
+    image: day
+    detail: Direct sunlight reveals the lane markings and casts sharp shadows across the road.
+caption: City and park renders ·
+reference: [Figure 6, 10]
+method: One scene, two renderers
+explanation: Unreal Engine provides a detailed environment with traffic, weather and lighting. Mitsuba provides a differentiable view of the object. Matching the camera and object poses lets us study a detector on the same scene as these conditions change.
+figure: UNDREAM connects the simulator and the renderer through a shared camera view.
+result_title: Recognition and detection can diverge
+setup: We evaluated DETR with a ResNet-50 backbone on rendered scenes. Change the evaluation method to compare classification accuracy and detection quality at the same four perturbation budgets.
+compare: Evaluation method
+metrics: [[Classification, Accuracy (%)], [Detection, mAP]]
+results:
+  - label: PGD
+    rows:
+      - [Reference, 100, 100]
+      - [Budget 50, "33.0", "45.3"]
+      - [Budget 100, "31.6", "45.0"]
+      - [Budget 200, "23.8", "29.5"]
+      - [Budget 255, "9.5", "14.3"]
+    finding: Detection mAP changed little between budgets 50 and 100, then fell by 15.5 points at budget 200.
+  - label: Auto-PGD
+    rows:
+      - [Reference, 100, 100]
+      - [Budget 50, "33.0", "40.2"]
+      - [Budget 100, "28.3", "32.8"]
+      - [Budget 200, "20.0", "19.8"]
+      - [Budget 255, "9.5", "15.8"]
+    finding: At budget 255 the two evaluations reached the same classification accuracy, but their detection scores differed by 1.5 points.
+source: [Table 3, 11]
+note: Higher is better. The renders above illustrate scene conditions. The table reports the combined evaluation.
+
+code: https://github.com/poloclub/undream
+regions:
+  - label: Simulator
+    box: [0, 0, 46, 57]
+    title: Keep the physical scene consistent
+    text: The simulator places the object in an environment with a defined camera and lighting. The same scene can be rendered in different weather.
+    measure: Environments in Figure 6
+    values: [[Locations, 2], [Lighting conditions, 3]]
+    ref: [Figure 6, 10]
+  - label: Rendered views
+    box: [46, 0, 54, 57]
+    title: Measure what the detector sees
+    text: A sequence of rendered frames lets us evaluate both the predicted object class and how well the detector locates it.
+    measure: DETR · PGD evaluation at budget 100
+    values: [[Accuracy, "31.6%"], [Detection mAP, "45.0"]]
+  - label: Renderer
+    box: [0, 57, 100, 43]
+    title: Match the camera and pose
+    text: The differentiable renderer and the simulator share a camera view. The evaluation reports how performance varies across conditions for the same detector.
+    measure: DETR · Auto-PGD evaluation at budget 100
+    values: [[Accuracy, "28.3%"], [Detection mAP, "32.8"]]

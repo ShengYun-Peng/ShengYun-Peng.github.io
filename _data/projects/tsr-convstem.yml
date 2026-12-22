@@ -1,0 +1,61 @@
+name: ConvStem
+question: Can a model count the columns in a
+focus: wide header?
+intro: A single merged cell can change the structure of an entire table. We compared three ways to turn an image into the <strong>visual tokens</strong> a transformer reads.
+control: Visual encoder
+examples:
+  - label: ConvStem
+    image: convstem
+    prediction: colspan="6"
+    detail: The header spans six columns. ConvStem gets the span right.
+  - label: ResNet-18
+    image: resnet
+    prediction: colspan="5"
+    detail: The model predicts five columns for a header that covers six.
+  - label: Linear
+    image: linear
+    prediction: rowspan="2"
+    detail: LinearProj-28 concentrates on the top-right corner and predicts a vertical span.
+caption: 'Decoder attention at step 26 · <a href="/papers/Anthony_PhD_Thesis.pdf#page=136">Thesis, Chapter 7</a>'
+method: Why put convolutions first?
+explanation: A large image patch can straddle a thin rule or split a cell boundary. Five early convolutional layers let nearby pixels interact before the transformer sees them. That gives the encoder local context while keeping the token sequence short. We later explored whether a linear encoder could <a href="/papers/ssp-tsr">learn those patterns from unlabeled tables</a>.
+figure: The three encoders differ in how much of the table each token sees and how much computation it takes to produce it.
+result_title: How much compute buys the same accuracy?
+setup: We measured structure similarity and the number of multiply–accumulate operations for each encoder. Switch between all PubTabNet tables and the subset with complex layouts.
+compare: Table complexity
+metrics: [[Structure, S-TEDS (%)], [Compute, Billion MACs, 50]]
+results:
+  - label: All tables
+    rows:
+      - [ResNet-18, "96.45", "42.22"]
+      - [LinearProj-28, "90.45", "10.28"]
+      - [ConvStem, "96.53", "22.36", true]
+    finding: ConvStem matched ResNet-18 within a tenth of a point while using 47% fewer multiply–accumulate operations.
+  - label: Complex
+    rows:
+      - [ResNet-18, "94.50", "42.22"]
+      - [LinearProj-28, "86.62", "10.28"]
+      - [ConvStem, "94.66", "22.36", true]
+    finding: On complex tables, ConvStem recovered 8.04 structure points over linear projection.
+source: [Thesis Table 7.1, 134, /papers/Anthony_PhD_Thesis.pdf]
+note: Higher structure scores and lower compute are better.
+
+regions:
+  - label: ResNet-18
+    box: [17, 13, 69, 32]
+    title: Strong features at a higher cost
+    text: The convolutional backbone captures local features effectively. It also uses the most computation of these three encoders.
+    measure: ResNet-18 · PubTabNet
+    values: [[Complex S-TEDS, "94.50%"], [Sequence length, 784], [MACs, "42.22G"]]
+  - label: Linear projection
+    box: [17, 45, 69, 21]
+    title: Fewer tokens, less local context
+    text: Large independent patches give the shortest sequence. Complex tables expose the largest loss in structure similarity.
+    measure: LinearProj-28 · PubTabNet
+    values: [[Complex S-TEDS, "86.62%"], [Sequence length, 256], [MACs, "10.28G"]]
+  - label: ConvStem
+    box: [17, 66, 69, 23]
+    title: Recover local context early
+    text: Five early convolutions recover structure accuracy within a fraction of a point of the ResNet baseline at about half the cost.
+    measure: ConvStem · PubTabNet
+    values: [[Complex S-TEDS, "94.66%"], [Sequence length, 729], [MACs, "22.36G"]]

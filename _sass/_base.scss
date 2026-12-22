@@ -46,3 +46,19 @@ img {
     flex-direction: column;
     justify-content: center;
 }
+
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #1866b1;
+  outline-offset: 2px;
+}
+
+footer a:focus-visible {
+  outline-color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a, button, .cover {
+    transition: none !important;
+    transform: none !important;
+  }
+}

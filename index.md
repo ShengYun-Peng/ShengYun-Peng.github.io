@@ -1,6 +1,7 @@
 ---
 layout: home
 title: Home
+redirect_from: /about/
 ---
 
 <div id="intro-wrapper" class="l-middle">
@@ -9,8 +10,8 @@ title: Home
 
 	<div id="intro-content">
 		<div id="intro-text">
-			<div>
-				Hi, I'm Anthony, a CS PhD at <img class="intro-logo" style="width: 19px; padding-bottom: 5px;" src="/images/gatech.svg"> Georgia Tech.
+			<div class="intro-greeting">
+				Hi, I'm Anthony, a CS&nbsp;PhD at <span class="intro-school"><img class="intro-logo" width="19" src="/images/gatech.svg" alt=""> Georgia Tech.</span>
 			</div>
 			<div style="height: 0.5rem"></div>
 			<div>
@@ -27,7 +28,7 @@ title: Home
 				<br>
 				<b> &bull; Optimizing Inference for Scalability and Throughput</b>: video VLM scaling study for optimal inference (<a href="https://arxiv.org/abs/2505.18855">ACL'25</a>); token reduction method that doubles LLM inference throughput (In Submission); a scalable framework that empowers MLLMs to understand composite images (<a href="https://arxiv.org/abs/2412.05243">ICCV'25</a>).
 				<br>
-				<b> &bull; Bridging Research and Deployment for Real-World Impact</b>: UniTable, a modular table parsing system with over 470+ stars (workshops at <a href="https://arxiv.org/abs/2311.05565">NeurIPS'23 (oral)</a>, <a href="https://arxiv.org/abs/2402.15578">AAAI'24 (oral)</a>, &amp; <a href="https://arxiv.org/abs/2403.04822">NeurIPS'24</a>); distributed systems tutorials on <a href="https://medium.com/polo-club-of-data-science/multi-gpu-training-in-pytorch-with-code-part-1-single-gpu-example-d682c15217a8">Medium</a> (33K+ readers). 
+				<b> &bull; Bridging Research and Deployment for Real-World Impact</b>: UniTable, a modular table parsing system with 539 stars (workshops at <a href="https://arxiv.org/abs/2311.05565">NeurIPS'23 (oral)</a>, <a href="https://arxiv.org/abs/2402.15578">AAAI'24 (oral)</a>, &amp; <a href="https://arxiv.org/abs/2403.04822">NeurIPS'24</a>); distributed systems tutorials on <a href="https://medium.com/polo-club-of-data-science/multi-gpu-training-in-pytorch-with-code-part-1-single-gpu-example-d682c15217a8">Medium</a> (33K+ readers).
 			</div>
 			<div style="height: 1rem"></div>
 			<div>
@@ -42,7 +43,7 @@ title: Home
 		</div>
 		<div id="intro-sidebar">
 			<div id="intro-image-wrapper">
-				<img id="intro-image" src="/images/2022-square.jpg">
+				<img id="intro-image" src="/images/2022-square.jpg" width="1278" height="1278" alt="Anthony Peng" fetchpriority="high">
 			</div>
 			<div id="intro-title-socials">
 				{% for link in site.data.social-links %}
@@ -52,8 +53,8 @@ title: Home
 				{% endfor %}
 			</div>
 			<div id="everything-else">
-				<a href="mailto:speng65@gatech.edu"><div><i class="fas fa-envelope icon-right-space"></i>Say Hello</div></a>
-				<a href="{{ site.url }}/cv"><div>CV</div></a>
+				<a href="mailto:{{ site.email }}"><div><i class="fas fa-envelope icon-right-space" aria-hidden="true"></i>Say Hello</div></a>
+				<a href="{{ '/cv/' | relative_url }}"><div>CV</div></a>
 			</div>
 		</div>
 	</div>
@@ -62,7 +63,10 @@ title: Home
 
 <hr class="l-middle home-hr">
 
-<h2 class="feature-title l-middle"> Research Highlights </h2>
+<div class="highlights-heading l-middle">
+	<h2 class="feature-title">Research Highlights</h2>
+	<a href="{{ '/cv/' | relative_url }}#publications">All publications <span aria-hidden="true">&rarr;</span></a>
+</div>
 <div style="height: 1rem"></div>
 <div class="cover-wrapper cover-wrapper-1-col l-page">
 	{% assign sortedPublications = site.categories.papers | sort: 'feature-order' | reverse %}
@@ -75,15 +79,6 @@ title: Home
 
 <div style="height: 4rem"></div>
 
-<!-- <h2 class="feature-title l-middle">
-	<a href="{{ site.url }}/everything-else" style="color: #303030">Everything Else</a>
-</h2>
-<div style="height: 1rem"></div>
-<div id="everything-else" class="l-middle">
-	<a href="{{ site.url }}/projects"><div>All Projects</div></a>
-	<a href="{{ site.url }}/blog"><div>Blogs</div></a>
-    <a href="{{ site.url }}/tools"><div>Tools</div></a>
-</div> -->
 
 
 [gt]: http://www.gatech.edu "Georgia Tech"

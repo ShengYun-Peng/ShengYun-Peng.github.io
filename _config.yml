@@ -6,11 +6,11 @@
 
 title: Anthony Peng
 tagline: CS PhD Student at Georgia Tech
-email: speng65@gatech.edu
+email: anthony.peng.2021@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   Anthony Peng is a CS PhD student at Georgia Tech working on making foundation models safe and reliable as their capabilities scale.
 baseurl: "" # the subpath of the site, e.g. /blog
-url: https://shengyun-peng.github.io/ # the base hostname & protocol for the site
+url: https://shengyun-peng.github.io # the base hostname & protocol for the site
 
 
 # Build settings
@@ -21,7 +21,7 @@ sass:
 author:
   name: Anthony Peng
   url: https://shengyun-peng.github.io/
-  email: speng65@gatech.edu
+  email: anthony.peng.2021@gmail.com
 
 markdown: kramdown
 highlighter: rouge
@@ -39,22 +39,11 @@ plugins:
   - jekyll-feed
   - jekyll-redirect-from
 
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
+exclude:
+  - AGENT.md
+  - README.md
+  - archive/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - node_modules/

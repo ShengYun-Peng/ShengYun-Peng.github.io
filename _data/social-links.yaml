@@ -7,15 +7,15 @@
   cv-group: 1
 
 - id: email
-  description: "speng65@gatech.edu"
+  description: "anthony.peng.2021@gmail.com"
   color: "#515151"
   class: "fas fa-envelope icon"
-  url: "mailto:speng65@gatech.edu"
+  url: "mailto:anthony.peng.2021@gmail.com"
   on-homepage: false
   cv-group: 1
 
 - id: twitter
-  description: "@RealAnthonyPeng"
+  description: "Anthony Peng on X"
   color: "#1da1f2"
   class: "fab fa-twitter icon"
   url: https://twitter.com/RealAnthonyPeng
@@ -23,7 +23,7 @@
   cv-group: 2
 
 - id: github
-  description: "@ShengYun-Peng"
+  description: "Anthony Peng on GitHub"
   color: "#6e5494"
   class: "fab fa-github icon"
   url: "https://github.com/ShengYun-Peng"
@@ -54,7 +54,7 @@
   on-homepage: false
 
 - id: linkedin
-  description: "Linkedin"
+  description: "LinkedIn"
   color: "#0077b5"
   class: "fab fa-linkedin-in icon"
   url: "https://www.linkedin.com/in/shengyun-anthony-peng/"

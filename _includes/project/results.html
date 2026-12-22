@@ -1,0 +1,33 @@
+<section class="results" data-switcher>
+  <div class="section-heading">
+    <h2>{{ study.result_title }}</h2>
+    {% include project/switch.html choices=study.results label=study.compare prefix="experiment" %}
+  </div>
+  <p>{{ study.setup }}</p>
+  <div aria-live="polite" aria-atomic="true">
+    {% for result in study.results %}
+      <div id="experiment-{{ forloop.index }}" class="experiment">
+        <h3>{{ result.label }}</h3>
+        <div class="scores">
+          {% assign metrics = result.metrics | default: study.metrics %}
+          {% for metric in metrics %}
+            {% assign column = forloop.index %}
+            {% assign maximum = metric[2] | default: 100 %}
+            <div>
+              <h3>{{ metric[0] }} <small>{{ metric[1] }}</small></h3>
+              {% for row in result.rows %}
+                <div class="score{% if row[3] %} ours{% endif %}">
+                  <span>{{ row[0] }}</span>
+                  <span class="track" aria-hidden="true"><span style="width: {{ row[column] | times: 100.0 | divided_by: maximum | round: 2 }}%"></span></span>
+                  <strong>{{ row[column] }}</strong>
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <p class="finding">{{ result.finding }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  <p class="source"><a href="{{ study.source[2] | default: paper }}#page={{ study.source[1] }}">{{ study.source[0] }}</a> · {{ study.note }}</p>
+</section>

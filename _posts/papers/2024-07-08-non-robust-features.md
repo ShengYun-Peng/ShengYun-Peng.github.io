@@ -20,6 +20,9 @@ featured: false
 selected: false
 pdf: https://arxiv.org/abs/2407.06372
 figure: /images/papers/24_non-robust-features.png
+figure-alt: "Experimental framework for testing whether texture and other non-robust features help one-class classification."
+figure-width: 3072
+figure-height: 1459
 caption: "Figure 1. Framework for evaluating the usefulness of non-robust features, such as texture, in one-class classification, adapted from Ilyas et al. (2019)."
 bibtex: |-
   @article{lau2024nonrobust,

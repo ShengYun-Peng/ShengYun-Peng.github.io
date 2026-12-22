@@ -23,7 +23,7 @@
 }
 
 #cv a:hover {
-	color: #ff5c8d;
+	color: #ad2457;
 	text-decoration: none;
 }
 
@@ -32,7 +32,7 @@
 }
 
 #cv a b:hover {
-	color: #ff5c8d;
+	color: #ad2457;
 }
 
 // Title
@@ -110,7 +110,7 @@
 	font-size: 0.95rem;
 	font-weight: 400;
 	font-style: italic;
-	color: #9a9a9a;
+	color: #686868;
 	white-space: nowrap;
 	padding-top: 2px;
 }
@@ -121,7 +121,7 @@
 	font-size: 0.95rem;
 	font-weight: 400;
 	font-style: italic;
-	color: #9a9a9a;
+	color: #686868;
 }
 
 // Category colors
@@ -176,7 +176,7 @@
 
 // Description text
 .cv-description {
-	color: #9a9a9a;
+	color: #686868;
 	font-size: 0.95rem;
 	font-weight: 400;
 }
@@ -238,7 +238,7 @@
 
 // Awards
 .cv-award {
-	color: #ff5c8d;
+	color: #ad2457;
 	font-weight: 500;
 	font-size: 0.95rem;
 }
@@ -246,13 +246,13 @@
 // Press
 .press-publisher {
 	font-style: italic;
-	color: #9a9a9a;
+	color: #686868;
 	margin-left: 0.4rem;
 }
 
 .press-language {
 	display: inline-block;
-	background-color: #9a9a9a;
+	background-color: #686868;
 	color: #fff;
 	font-size: 0.75rem;
 	line-height: 1.5;
@@ -277,13 +277,13 @@
 }
 
 .talk-video-link {
-	color: #9a9a9a;
+	color: #686868;
 	margin-left: 0.2rem;
 	font-size: 0.85rem;
 }
 
 .talk-video-link:hover {
-	color: #ff5c8d !important;
+	color: #ad2457 !important;
 }
 
 // Service
@@ -297,7 +297,7 @@
 }
 
 .service-year, #cv a.service-year {
-	color: #9a9a9a;
+	color: #686868;
 }
 
 .service-year:first-of-type {
@@ -321,7 +321,7 @@
 .pub-venue {
 	font-size: 0.95rem;
 	font-style: italic;
-	color: #777;
+	color: #666;
 }
 
 // Publication misc links — pill buttons
@@ -334,7 +334,13 @@
 	margin-top: 0.3rem;
 }
 
-.pub-misc a {
+.bibtex-toggle {
+	font: inherit;
+	border: 0;
+	cursor: pointer;
+}
+
+.pub-misc a, .pub-misc .bibtex-toggle {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.3rem;
@@ -346,7 +352,7 @@
 	transition: background-color .15s ease-in-out, color .15s ease-in-out;
 }
 
-.pub-misc a:hover {
+.pub-misc a:hover, .pub-misc .bibtex-toggle:hover, .pub-misc .bibtex-toggle[aria-expanded="true"] {
 	background-color: #e0e0e0;
 	color: #333 !important;
 	text-decoration: none;
@@ -356,6 +362,9 @@
 // the other pills, so their hover background matches them instead of hugging the text.
 .pub-misc .pub-award-link {
 	background: none;
+	max-width: 100%;
+	white-space: normal;
+	overflow-wrap: anywhere;
 }
 
 .pub-misc span.cv-award {
@@ -364,13 +373,13 @@
 }
 
 .github-stars {
-	color: #ff5c8d;
+	color: #ad2457;
 	font-weight: 500;
 }
 
 // Equal contribution note
 .equal-contribution {
-	color: #9a9a9a;
+	color: #686868;
 }
 
 // Blue links
@@ -379,23 +388,25 @@
 }
 
 .cv-blue-link a:hover {
-	color: #ff5c8d !important;
+	color: #ad2457 !important;
 }
 
 // BibTeX display
 .bibtex-wrapper {
-	overflow-x: scroll;
+	// A long citation must not widen the surrounding grid columns.
+	contain: inline-size;
+	min-width: 0;
+	overflow-x: auto;
 	background-color: #f9f9f9;
 	border-radius: 5px;
-	padding-left: 1rem;
-	padding-top: 0.75rem;
-	padding-bottom: 0rem;
-	margin-top: 0.5rem;
-	margin-bottom: 0.5rem;
+	padding: 0.75rem 1rem;
+	margin: 0.5rem 0;
 	font-size: 0.85rem;
 }
 
-.highlight {width: 0;}
+.bibtex-wrapper pre {
+	margin: 0;
+}
 
 // Horizontal rule
 #cv hr {
@@ -408,7 +419,20 @@
 @media screen and (max-width: $mobile) {
 
 	#cv {
-		grid-template-columns: 8px 1fr 8px;
+		grid-template-columns: 8px minmax(0, 1fr) 8px;
+		overflow-wrap: anywhere;
+	}
+
+	#cv h2, .cv-entry-date, .cv-social-link-text-wrapper {
+		white-space: normal;
+	}
+
+	#cv h2 {
+		line-height: 1.2;
+	}
+
+	.cv-social-link-text-wrapper {
+		min-width: 0;
 	}
 
 	.cv-entry {
@@ -424,6 +448,7 @@
 
 	.cv-image-links-wrapper {
 		display: block;
+		white-space: normal;
 	}
 
 }

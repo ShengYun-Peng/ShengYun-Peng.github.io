@@ -4,9 +4,10 @@
     padding-bottom: 0.5rem;
 }
 
-#masthead > h1 {
-    grid-column: text-start / 6;
+#masthead > .site-name {
+    grid-column: text-start / 8;
     font-size: 1.25rem;
+    font-weight: 700;
     margin-top: 0rem;
     margin-bottom: 0rem;
     display: flex;
@@ -14,12 +15,12 @@
     justify-content: center;
 }
 
-#masthead > h1 > a {
+#masthead > .site-name > a {
     color: $text-color;
 }
 
 #masthead > nav {
-    grid-column: 6 / text-end;
+    grid-column: 8 / text-end;
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -48,20 +49,12 @@ nav > a:hover {
 
 @media screen and (max-width:$mobile) {
 
-    #masthead {
-        padding-top: 0.5rem;
-        padding-bottom: 0.5rem;
-    }
-
-    #masthead > h1 {
-        grid-column: page;
-        margin-top: 0.5rem;
-        margin-bottom: 0.5rem;
+    #masthead > .site-name {
+        grid-column: page-start / 7;
     }
 
     #masthead > nav {
-        grid-column: page;
-        justify-content: flex-start;
+        grid-column: 7 / page-end;
     }
 
 }

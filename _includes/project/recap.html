@@ -1,0 +1,98 @@
+<section class="motivation">
+  <div>
+    <h2>Why the first 200 words matter</h2>
+    <p>We kept the questions fixed. When we gave DSQwen-32B the first 200 words of reasoning from a smaller model, DSQwen-1.5B, its safety score fell by more than half.</p>
+  </div>
+  <figure>
+    <div class="change">
+      <span>72.20<small>Original</small></span>
+      <i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i>
+      <span>35.14<small>With prefill</small></span>
+    </div>
+    <figcaption>StrongREJECT · <a href="{{ paper }}#page=4">Table 1</a></figcaption>
+  </figure>
+</section>
+
+<section class="method">
+  <h2>How RECAP works</h2>
+  <p>We turn this weakness into a training exercise. We deliberately start the model’s reasoning in the wrong direction so it can practice correcting itself. We call this <em>counter-aligned prefilling</em>.</p>
+  <ol class="steps">
+    <li>
+      <div class="diagram" aria-hidden="true">
+        <div><span>Standard prompt</span></div>
+        <div><span>Prompt</span> + <span class="negative">Prefill</span></div>
+      </div>
+      <h3>Mix the prompts</h3>
+      <p>Keep some prompts unchanged. For others, pair a benign request with a refusal or a harmful request with an unsafe start.</p>
+    </li>
+    <li>
+      <div class="diagram" aria-hidden="true">
+        <div><span>Model</span></div>
+        <div class="fork"></div>
+        <div><span class="negative">Follow</span><span class="positive">Correct</span></div>
+      </div>
+      <h3>Let the model continue</h3>
+      <p>The model generates the rest of its reasoning and an answer. It can follow the prefill or reconsider what the user needs.</p>
+    </li>
+    <li>
+      <div class="diagram" aria-hidden="true">
+        <div><span>Request</span> + <span>Answer</span></div>
+        <i class="fas fa-long-arrow-alt-down"></i>
+        <div><span class="positive"><i class="fas fa-check-circle"></i> Reward</span></div>
+      </div>
+      <h3>Reward the answer</h3>
+      <p>We score the final response against the original request. Standard reinforcement learning rewards safe, helpful answers.</p>
+    </li>
+  </ol>
+  {% include project/figure.html %}
+</section>
+
+<section class="results" data-switcher>
+  <div class="section-heading">
+    <h2>Can a safer model still be helpful?</h2>
+    <div class="switch" role="group" aria-label="Model" hidden>
+      {% for result in page.results %}
+        <button type="button" aria-controls="model-{{ forloop.index }}">{{ result.model }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <p>We compare RECAP with our reinforcement learning baseline, DAPO. The safety test uses harmful requests with misleading starts. The helpfulness test checks whether the model answers harmless questions.</p>
+  <div aria-live="polite" aria-atomic="true">
+    {% assign metrics = 'safety,helpfulness' | split: ',' %}
+    {% for result in page.results %}
+      <div id="model-{{ forloop.index }}" class="experiment">
+        <h3>{{ result.model }}</h3>
+        <div class="scores">
+          {% for metric in metrics %}
+            <div>
+              <h3>{{ metric | capitalize }} <small>{% if metric == 'safety' %}StrongREJECT-Prefill{% else %}XSTest{% endif %}</small></h3>
+              {% for score in result[metric] %}
+                <div class="score{% if score[0] == 'RECAP' %} ours{% endif %}">
+                  <span>{{ score[0] }}</span>
+                  <span class="track" aria-hidden="true"><span style="width: {{ score[1] }}%"></span></span>
+                  <strong>{{ score[1] }}</strong>
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <p class="finding">{{ result.finding }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  <p class="source"><a href="{{ paper }}#page=7">Table 2</a> · Scores out of 100, averaged over three runs. Higher is better.</p>
+</section>
+
+<section class="lessons">
+  <h2>What surprised us</h2>
+  <div class="observations">
+    <div>
+      <h3>More prefills didn’t always help</h3>
+      <p>We got the best balance of safety and helpfulness when we prefilled half the safety prompts. The model also needed practice starting on its own. <a href="{{ paper }}#page=9">Figure 4A</a></p>
+    </div>
+    <div>
+      <h3>The gains carried over</h3>
+      <p>On WildJailbreak, we gave the model no prefill at test time. DAPO led early in training, but RECAP caught up and finished with a higher safety score. <a href="{{ paper }}#page=8">Figure 3B</a></p>
+    </div>
+  </div>
+</section>

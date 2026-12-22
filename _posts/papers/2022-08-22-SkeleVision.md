@@ -6,7 +6,7 @@ id: skelevision
 
 # cover
 feature-title: "SkeleVision: Towards Adversarial Resiliency of Person Tracking with Multi-Task Learning"
-feature-description: Nilaksh Das, <b> ShengYun Peng </b>, Duen Horng Chau
+feature-description: Nilaksh Das, <b>ShengYun Peng</b>, Duen Horng Chau
 image: /images/featured/22-skelevision.png
 featured: false
 feature-order: 202208
@@ -22,18 +22,22 @@ authors:
   - Duen Horng Chau
 pdf: https://arxiv.org/abs/2204.00734
 figure: /images/papers/22_skelevision.png
+figure-alt: "Tracked video frames and overlap scores compare person trackers under adversarial patches."
+figure-width: 1462
+figure-height: 1198
 caption: "Example video frames and the corresponding adversarial IoU charts for the video from the OTB2015-Person dataset showing the constructed static adversarial patches for single-task learning (STL) (red) and multi-task learning (MTL) (orange) for an attack with &delta; = 0.1 and 10 steps. The dashed blue box shows the ground-truth target. The attack misleads the STL tracker early, but struggles to mislead the MTL tracker until much later. The unperturbed gray regions in the patch are locations which are never predicted by the tracker. Since SiamRPN is a short-term tracker, the tracker cannot be restored once it loses the target"
 selected: false
 type: workshop
+doi: 10.1007/978-3-031-25056-9_29
 bibtex: |-
-
-  @inproceedings{das2022skelevision,
-      title={Skelevision: Towards adversarial resiliency of person tracking with multi-task learning},
-      author={Das, Nilaksh and Peng, ShengYun and Chau, Duen Horng},
-      booktitle={European Conference on Computer Vision},
-      pages={449--466},
-      year={2022},
-      organization={Springer}
+  @inproceedings{das2023skelevision,
+    title={{SkeleVision}: Towards Adversarial Resiliency of Person Tracking with Multi-Task Learning},
+    author={Das, Nilaksh and Peng, ShengYun and Chau, Duen Horng},
+    booktitle={Computer Vision -- ECCV 2022 Workshops},
+    year={2023},
+    pages={449--466},
+    publisher={Springer},
+    doi={10.1007/978-3-031-25056-9_29}
   }
 ---
 Person tracking using computer vision techniques has wide

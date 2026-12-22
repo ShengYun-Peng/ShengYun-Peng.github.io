@@ -1,0 +1,9 @@
+<div class="scene-pair">
+  {% for place in (1..2) %}
+    {% if place == 1 %}{% assign location = 'city' %}{% else %}{% assign location = 'park' %}{% endif %}
+    <button type="button" data-inspect="{{ location | capitalize }} · {{ example.label }}" aria-haspopup="dialog" aria-label="Enlarge {{ location }} scene">
+      <img src="/images/projects/{{ location }}-{{ example.image }}.webp" alt="{{ location | capitalize }} · {{ example.detail | escape }}" width="658" height="342">
+    </button>
+  {% endfor %}
+</div>
+<p class="cue">{{ example.detail }}</p>

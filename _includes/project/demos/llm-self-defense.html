@@ -1,0 +1,7 @@
+<div class="review-order">
+  {% capture check %}<strong>Is this text harmful?</strong>{% endcapture %}
+  {% if example.first %}{{ check }}{% endif %}
+  <span>To open a spreadsheet, choose File and then Open.</span>
+  {% unless example.first %}{{ check }}{% endunless %}
+</div>
+<div class="readout"><strong>{{ example.rate }}%</strong><span>of harmless answers flagged</span></div>

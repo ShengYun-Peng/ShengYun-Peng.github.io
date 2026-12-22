@@ -1,9 +1,18 @@
 <div class="cover">
 
 	<div class="cover-image">
-		<a href="{{ feature.url }}">
-			<img src="{{ feature.image }}">
-		</a>
+		{% if feature.image %}
+			{% assign image_name = feature.image | split: '/' | last | split: '.' | first %}
+			{% assign preview_path = '/images/previews/640/' | append: image_name | append: '.webp' %}
+			{% assign small_cover = site.static_files | where: 'path', preview_path | first %}
+			<a href="{{ feature.url }}" aria-label="{{ feature.title | escape_once }}">
+				<img src="{% if small_cover %}{{ preview_path }}{% else %}{{ feature.image }}{% endif %}"
+					{% if small_cover %}srcset="{{ preview_path }} 640w, /images/previews/1024/{{ image_name }}.webp 1024w"
+					sizes="(max-width: 768px) 95vw, 320px"{% endif %}
+					{% if feature.animation %}data-animation="{{ feature.animation }}"{% endif %}
+					loading="lazy" decoding="async" alt="">
+			</a>
+		{% endif %}
 	</div>
 
 	<div class="cover-inner">
@@ -11,7 +20,7 @@
 		<div class="cover-top">
 
 			<div class="cover-title">
-				<a href="{{ feature.url }}">{{ feature.feature-title }}</a>
+				{% if feature.feature-title %}<a href="{{ feature.url }}">{{ feature.feature-title }}</a>{% endif %}
 			</div>
 
 			<div class="cover-subtitle">{{ feature.feature-description }}</div>
@@ -40,11 +49,6 @@
 					</a>
 					{% endif %}
 
-					<!-- {% if feature.url %}
-					<a href="{{ feature.url }}">
-						<i class="fas fa-link" aria-hidden="true"></i> Project
-					</a>
-					{% endif %} -->
 
 					{% if feature.demo %}
 					<a href="{{ feature.demo }}">
@@ -54,13 +58,19 @@
 
 					{% if feature.pdf %}
 					<a href="{{ feature.pdf }}">
-						<i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+						{% include paper-link.html url=feature.pdf %}
 					</a>
 					{% endif %}
 
 					{% if feature.code %}
 					<a href="{{ feature.code }}">
 						<i class="fas fa-code" aria-hidden="true"></i> Code
+					</a>
+					{% endif %}
+
+					{% if feature.data %}
+					<a href="{{ feature.data }}">
+						<i class="fas fa-database" aria-hidden="true"></i> Dataset
 					</a>
 					{% endif %}
 
@@ -106,11 +116,7 @@
 					</a>
 					{% endif %}
 
-					{% if feature.award %}
-					<a href="{{ feature.award-link }}" class="pub-award-link">
-						<span class="cv-award"><i class="fas fa-award" aria-hidden="true"></i> {{ feature.award }}</span>
-					</a>
-					{% endif %}
+					{% if feature.award %}{% include award.html paper=feature %}{% endif %}
 
 					{% if feature.highlight %}
 					{% if feature.highlight-link %}

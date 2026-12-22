@@ -25,6 +25,9 @@ authors:
   - Duen Horng Chau
 pdf: https://openaccess.thecvf.com/content/CVPR2022/papers/Vellaichamy_DetectorDetective_Investigating_the_Effects_of_Adversarial_Examples_on_Object_Detectors_CVPR_2022_paper.pdf
 figure: /images/papers/22_cvpr_detectordetective.png
+figure-alt: "A feature pyramid sends image features to a region proposal network and box prediction heads."
+figure-width: 1482
+figure-height: 900
 selected: false
 type: demo
 doi: 

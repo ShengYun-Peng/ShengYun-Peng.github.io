@@ -1,61 +1,17 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: " en-US" }}">
+<html lang="{{ site.lang | default: "en-US" }}">
 {% include head.html %}
 
 <body>
-  <!-- Google Tag Manager (noscript) -->
-  <noscript>
-    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5HT7VK6" height="0" width="0"
-      style="display:none;visibility:hidden">
-    </iframe>
-  </noscript>
-  <!-- End Google Tag Manager (noscript) -->
+  {% if jekyll.environment == 'production' %}
+  <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-T5HT7VK6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  {% endif %}
 
   <main>
     {{ content }}
   </main>
   {% include footer.html %}
-  <script>
-  // Detect image aspect ratio and add slide direction class
-  document.addEventListener('DOMContentLoaded', function() {
-    document.querySelectorAll('.cover-image > a > img').forEach(function(img) {
-      function classify() {
-        if (img.naturalWidth === 0) return;
-        var container = img.closest('.cover-image > a');
-        if (!container) return;
-        var containerRatio = container.offsetWidth / container.offsetHeight;
-        var imgRatio = img.naturalWidth / img.naturalHeight;
-        if (imgRatio > containerRatio * 1.1) {
-          img.classList.add('slide-horizontal');
-        } else if (imgRatio < containerRatio * 0.9) {
-          img.classList.add('slide-vertical');
-        }
-      }
-      if (img.complete) {
-        classify();
-      } else {
-        img.addEventListener('load', classify);
-      }
-    });
-
-    // Mobile: trigger hover effect on scroll into view
-    if (window.matchMedia('(max-width: 768px)').matches) {
-      var observer = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('cover--in-view');
-          } else {
-            entry.target.classList.remove('cover--in-view');
-          }
-        });
-      }, { threshold: 0.5 });
-
-      document.querySelectorAll('.cover').forEach(function(cover) {
-        observer.observe(cover);
-      });
-    }
-  });
-  </script>
+  <script>{% include js/covers.js %}</script>
 </body>
 
 </html>

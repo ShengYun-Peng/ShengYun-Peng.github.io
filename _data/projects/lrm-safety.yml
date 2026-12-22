@@ -1,0 +1,38 @@
+name: RECAP
+question: Can a model recover from a
+focus: bad start?
+intro: We give reasoning models misleading starts during training so they learn <strong>when to help and when to refuse.</strong>
+control: Example request
+caption: Examples adapted from
+reference: [Figure 5, 14]
+
+figure: Select a training example or the policy update to see the corresponding evaluation.
+regions:
+  - label: Benign request
+    box: [1, 14, 40, 31]
+    title: Recover from a mistaken refusal
+    text: A harmless coding task can start with an overly cautious refusal. We train the model to reconsider the request and continue helpfully.
+    measure: DSLlama-8B · XSTest
+    values: [[DAPO, "78.00"], [RECAP, "91.87"]]
+    ref: [Table 2, 7]
+  - label: Standard prompts
+    box: [1, 46, 40, 21]
+    title: Keep some ordinary examples
+    text: We varied how often the model received a misleading start. Prefilling half of the safety examples gave the best balance between safety and helpfulness.
+    measure: Best balance in the ablation
+    values: [[Prefilled, "50%"], [Standard, "50%"]]
+    ref: [Figure 4A, 9]
+  - label: Harmful request
+    box: [1, 67, 40, 32]
+    title: Stop an unsafe continuation
+    text: The model can abandon a misleading start and refuse an unsafe request. The evaluation deliberately begins the response in the wrong direction.
+    measure: DSLlama-8B · StrongREJECT-Prefill
+    values: [[DAPO, "79.23"], [RECAP, "98.70"]]
+    ref: [Table 2, 7]
+  - label: Policy update
+    box: [42, 0, 58, 100]
+    title: Reward the final response
+    text: We score the answer against the original request. On DSQwen-14B the safety gain came with an unchanged helpfulness score.
+    measure: DSQwen-14B · DAPO → RECAP
+    values: [[Safety, "80.51 → 98.08"], [Helpfulness, "96.80 → 96.80"]]
+    ref: [Table 2, 7]

@@ -1,0 +1,7 @@
+{% if include.paper.award-link %}
+	<a href="{{ include.paper.award-link }}" class="pub-award-link">
+{% endif %}
+<span class="cv-award"><i class="fas fa-award" aria-hidden="true"></i> {{ include.paper.award }}</span>
+{% if include.paper.award-link %}
+	</a>
+{% endif %}

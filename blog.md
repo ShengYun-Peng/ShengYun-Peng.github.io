@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Blog
+description: Reading notes and articles on machine learning by Anthony Peng.
 permalink: blog/
 ---
 

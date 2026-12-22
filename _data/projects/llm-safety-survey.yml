@@ -1,0 +1,72 @@
+name: Interpretation Meets Safety
+question: Where does an unsafe answer
+focus: come from?
+intro: We mapped nearly <strong>70 studies</strong> to four stages in the life of an answer. Choose a stage to see what researchers can inspect and how that evidence might improve safety.
+control: Stage of the language model workflow
+examples:
+  - label: Training
+    icon: database
+    title: What did the model learn from?
+    detail: Trace a questionable claim back to influential training passages. Check whether those passages support the claim.
+    action: Inspect training examples
+    section: "3.1"
+  - label: Input
+    icon: keyboard
+    title: Which words changed the answer?
+    detail: Compare the influence of words in the prompt. A small change in wording can reveal a model’s reliance on an irrelevant cue.
+    action: Compare token importance
+    section: "3.2"
+  - label: Inference
+    icon: project-diagram
+    title: What happens inside the model?
+    detail: Probe hidden states to see where safe and unsafe responses diverge. Inspect the neurons that activate on similar inputs.
+    action: Examine hidden representations
+    section: "3.3"
+  - label: Output
+    icon: comment-dots
+    title: Can the model spot a problem?
+    detail: Ask for a reason behind the answer. Check the proposed answer for harmful content before releasing it.
+    action: Verify the response
+    section: "4.3"
+caption: Explore the workflow in
+reference: [Table 1, 3]
+method: From interpretation to intervention
+explanation: A model gives a biased response. Did the training data reinforce a stereotype? Did the model focus on an irrelevant word? These explanations suggest different interventions. The map connects each type of evidence to techniques for improving safety.
+figure: Follow the links from the stage of generation to the interpretation method, safety intervention and visualization tool.
+takeaway: Four ways to inspect the evidence
+insights:
+  - [Training examples, 'Rank the passages that influence a completion. <a href="/papers/llm-attributor">LLM Attributor</a> lets you follow a generated phrase back to its sources.']
+  - [Input tokens, "Compare token importance across two versions of a prompt. Look for words whose influence exceeds their relevance to the task."]
+  - [Hidden states, "Project internal representations into a shared view. Look for groups of prompts that elicit similar behavior."]
+  - [Neurons, 'Read examples that strongly activate a neuron to see what they share. <a href="https://arxiv.org/pdf/2506.05451#page=8">Explore the tools in Section 5</a>']
+
+video: https://aclanthology.org/2025.emnlp-main.1091.mp4
+regions:
+  - label: Training
+    box: [15, 0, 12, 100]
+    title: Trace an output back to training
+    text: Training data attribution links a phrase to influential examples. Read those examples to check whether a claim has support in the training set.
+    measure: Reading guide
+    values: [[Attribution, "§3.1"], [Visualization tools, "§5.1"]]
+    ref: [Training data attribution, 8]
+  - label: Input
+    box: [27, 0, 13, 100]
+    title: Locate a sensitive word
+    text: Input attribution highlights words that influenced a response. Compare prompts to see whether the model relies on the right cues.
+    measure: Reading guide
+    values: [[Input tokens, "§3.2"], [Attention, "§4.1"], [Visualization tools, "§5.2"]]
+    ref: [Input token analysis, 4]
+  - label: Model inference
+    box: [40, 0, 35, 100]
+    title: Inspect internal representations
+    text: Probes can separate groups of hidden states. Looking at the examples that activate a neuron offers a second view into what the model represents.
+    measure: Reading guide
+    values: [[Model internals, "§3.3"], [Latent vectors, "§5.3"], [Neuron views, "§5.4"]]
+    ref: [Tools for model internals, 8]
+  - label: Generation
+    box: [75, 0, 25, 100]
+    title: Check an answer before releasing it
+    text: A second pass can check a proposed response for unsafe content. Our LLM Self Defense study tests how the ordering of that check affects false alarms.
+    measure: Reading guide
+    values: [[Verification, "§4.3"], [Self-reasoning, "§4.4"]]
+    ref: [Output verification, 7]

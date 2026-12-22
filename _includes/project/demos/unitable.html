@@ -1,0 +1,14 @@
+<table class="table-demo {{ example.layer }}" aria-label="{{ example.label }} of a sample table">
+  <thead>
+    <tr>
+      <th rowspan="2">{% if example.layer == 'structure' %}2 rows{% else %}Symptom{% endif %}</th>
+      <th colspan="2">{% if example.layer == 'structure' %}2 columns{% else %}Blood Pressure{% endif %}</th>
+    </tr>
+    <tr><th>Systolic</th><th>Diastolic</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Fever</th><td>120</td><td>80</td></tr>
+    <tr><th scope="row">Headache</th><td>132</td><td>90</td></tr>
+  </tbody>
+</table>
+<p class="cue">{{ example.detail }}</p>

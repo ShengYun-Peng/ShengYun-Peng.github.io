@@ -1,0 +1,6 @@
+<div class="segments" aria-hidden="true">
+  {% for part in examples %}<span{% if part.label == example.label %} class="current"{% endif %}></span>{% endfor %}
+</div>
+<p class="question">{{ example.line }}</p>
+<p class="callout">{{ example.action }}</p>
+<p class="cue">{{ example.detail }}</p>

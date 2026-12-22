@@ -22,6 +22,9 @@ year: 2024
 type: demo
 doi: 10.24963/ijcai.2024/1017
 figure: /images/papers/24_interactive-visual-learning.png
+figure-alt: "Linked views in Diffusion Explainer show how a prompt guides image refinement across time steps."
+figure-width: 2400
+figure-height: 875
 caption: "Figure 1. Diffusion Explainer connects the text prompt, text representation generator, image representation refiner, timestep controller, and final image in an interactive overview of Stable Diffusion."
 pdf: https://arxiv.org/abs/2404.16069
 code: https://github.com/poloclub/diffusion-explainer

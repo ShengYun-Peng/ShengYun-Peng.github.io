@@ -1,0 +1,10 @@
+{% assign tokens = example.tokens | split: ' ' %}
+{% assign mask = examples.first.tokens | split: ' ' %}
+{% assign guesses = examples[1].tokens | split: ' ' %}
+<div class="patch-grid">
+  {% for token in tokens %}
+    {% assign pos = forloop.index0 %}
+    <span{% if mask[pos] == '?' %} class="masked"{% endif %}>{% if example.label == 'Check' and token != guesses[pos] %}<s>{{ guesses[pos] }}</s>{% endif %}{{ token }}</span>
+  {% endfor %}
+</div>
+<p class="cue">{{ example.detail }}</p>

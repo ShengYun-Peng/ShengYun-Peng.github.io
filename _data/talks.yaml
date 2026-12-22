@@ -15,6 +15,17 @@
 #       year: 2025
 #       note: "(coming soon)"
 
+- title: "Beyond Capability: Safe & Reliable Foundation Models at Scale"
+  venues:
+    - location: "PhD Thesis Defense, Georgia Tech"
+      link: https://grad.gatech.edu/events/phd-defense-shengyun-anthony-peng
+      month: "Nov."
+      year: 2026
+    - location: "Centre for Machine Vision and Signal Analysis (CMVS), University of Oulu, Finland"
+      link: https://www.oulu.fi/en/research-groups/centre-for-machine-vision-and-signal-analysis
+      month: "Dec."
+      year: 2026
+
 - title: "Safety Alignment of Generative Foundation Models"
   venues:
     - location: "Georgia Tech Thesis Proposal"

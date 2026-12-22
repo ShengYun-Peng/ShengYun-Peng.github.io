@@ -1,7 +1,7 @@
 <div class="cv-entry">
 <div class="cv-entry-content">
 <div><a href="{{ experience.institution-url }}"><b>{{ experience.institution }}</b></a>, {{ experience.location }}</div>
-<div><i>{{ experience.position }} <a href="{{ experience.group-url }}">{{ experience.group }}</a></i></div>
+<div><i>{{ experience.position }}{% if experience.group %} {% if experience.group-url %}<a href="{{ experience.group-url }}">{{ experience.group }}</a>{% else %}{{ experience.group }}{% endif %}{% endif %}</i></div>
 {% if experience.mentors %}
 <div class="cv-description">{% if experience.advisor == true%}Advisor: {% else %}Mentor: {% endif %}
 	{% for person in experience.mentors %}

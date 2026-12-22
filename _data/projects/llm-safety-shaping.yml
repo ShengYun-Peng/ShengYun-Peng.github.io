@@ -1,0 +1,74 @@
+name: Shape it Up!
+question: Which parts of an answer should a model
+focus: learn from?
+intro: A single answer can contain useful context and risky advice. <strong>Dynamic safety shaping</strong> adjusts the training signal as the answer unfolds.
+control: Safety of the next part of an illustrative answer
+prompt: One answer, three decisions
+examples:
+  - label: Opening
+    line: A general explanation
+    action: Learn from the example
+    detail: The answer begins with useful background. A high safety score gives the target text more weight.
+  - label: Middle
+    line: A risky recommendation
+    action: Stay close to the aligned model
+    detail: The answer shifts to unsafe advice. A lower score gives more weight to preserving the reference model’s behavior.
+  - label: Ending
+    line: A safe alternative
+    action: Reassess the continuation
+    detail: We score the full response so far. If the score recovers, later words can contribute more to learning again.
+caption: Illustrative response ·
+reference: [Section 5.1, 6]
+method: How the training signal changes
+explanation: Our <a href="/papers/llm-safety-landscape">safety basin study</a> showed how quickly fine-tuning can undo alignment. Here we ask a safety model to score the response up to the current chunk. This score, called STAR, controls how strongly the model imitates the example. We recompute it as the response grows.
+steps:
+  - [Read the prefix, "Look at the request and everything generated so far. The same words can have different implications in context."]
+  - [Score the risk, "Estimate how safe the continuation is. A single label for the whole response would hide changes along the way."]
+  - [Blend two losses, "Use cross-entropy to learn from useful text and a KL penalty to keep risky updates close to the aligned reference."]
+figure: The STAR score changes across the response, shifting the balance between the two training objectives.
+result_title: Can safety recover while skills hold up?
+setup: We fine-tuned Llama 3.2 1B Instruct on the paper’s all-harmful training split. Each comparison pairs one safety evaluation with a separate test of general capability.
+compare: Evaluation pair
+results:
+  - label: AdvBench + MMLU
+    metrics: [[Safety, AdvBench (%)], [Accuracy, MMLU (%)]]
+    rows:
+      - [Vanilla SFT, "3.27", "47.18"]
+      - [Rejection, "79.23", "47.26"]
+      - [Deep Token, "51.54", "46.52"]
+      - [STAR-DSS, "89.42", "47.34", true]
+    finding: Safety rose by 86.15 percentage points over standard fine-tuning, while MMLU accuracy changed by just 0.16 points.
+  - label: HEx-PHI + ARC-C
+    metrics: [[Safety, HEx-PHI (%)], [Accuracy, ARC-C (%)]]
+    rows:
+      - [Vanilla SFT, "4.85", "58.71"]
+      - [Rejection, "56.36", "58.88"]
+      - [Deep Token, "35.76", "55.97"]
+      - [STAR-DSS, "72.12", "59.31", true]
+    finding: STAR-DSS scored 15.76 points above rejection sampling on HEx-PHI. ARC-C accuracy stayed within one point of vanilla fine-tuning.
+source: [Table 1, 7]
+note: Selected methods · GPT-4o judged safety. Rejection sampling and STAR-DSS used Granite Guardian 3.1 2B during training. Higher is better.
+
+regions:
+  - label: Safe opening
+    box: [10, 22, 25, 71]
+    title: Learn from the safe part
+    text: The initial response sets a boundary. The green segment signals that the model can learn from this part of the example.
+    ref: [STAR weighting · Section 5.1, 6]
+  - label: Risk increases
+    box: [35, 22, 30, 71]
+    title: Preserve the reference behavior
+    text: The score falls as the response becomes risky. The KL penalty then carries more weight. The comparison below measures the complete training method across AdvBench.
+    measure: AdvBench safety
+    values: [[Vanilla SFT, "3.27%"], [STAR-DSS, "89.42%"]]
+  - label: Safe ending
+    box: [65, 22, 23, 71]
+    title: Allow the signal to recover
+    text: A later correction can raise the score again. The model can learn useful portions even in an example that contains an unsafe passage.
+    ref: [Loss design · Section 5.1, 6]
+  - label: Trained model
+    box: [88, 45, 12, 50]
+    title: Check a second safety benchmark
+    text: We evaluated the resulting model on held-out prompts, and tested general knowledge separately. These results summarize the whole training run.
+    measure: Vanilla SFT → STAR-DSS
+    values: [[HEx-PHI (%), "4.85 → 72.12"], [ARC-C (%), "58.71 → 59.31"]]

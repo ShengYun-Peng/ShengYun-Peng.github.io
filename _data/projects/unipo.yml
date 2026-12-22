@@ -1,0 +1,53 @@
+name: UniPO
+question: Why can a correct answer earn
+focus: zero credit?
+intro: Follow one answer from its reward to its training signal. UniPO lets you inspect <strong>every step, response and token</strong> in a reinforcement learning run.
+control: Inspect a training step at different scales
+examples:
+  - label: Response
+    title: Reward
+    value: "1.00"
+    detail: Every sampled answer to this question was correct. Each one earned the full reward.
+  - label: Token
+    title: Objective for “17”
+    value: "0.000"
+    detail: GRPO compares rewards within the group. Every response tied, so the advantage was zero for every token in this answer.
+  - label: Step
+    title: Step objective
+    value: "−0.323"
+    detail: The full training step contained other questions. Their responses account for the nonzero objective.
+caption: GRPO · Step 242 · Prompt 2 ·
+reference: [Figure 2, 3]
+method: Explore a real training run
+explanation: The interactive tool opens a run of 1,249 GRPO steps on MATH with Llama-3.2-1B-Instruct. Try step 242, then select the answer token “17” to trace the calculation.
+steps:
+  - [Training Explorer, "Look across the run for changes in reward, response length and clipping."]
+  - [Step Inspector, "Select a step and compare the responses generated for the same prompt."]
+  - [Algorithm Explainer, "Select a token to see its advantage, objective and contribution to the update."]
+figure: The three linked views in UniPO. Open the image for the full-size interface.
+takeaway: What changes between algorithms?
+insights:
+  - [Which groups contribute?, "A group of all-correct answers has no reward variation. DAPO uses dynamic sampling to set such groups aside and collect others that carry a learning signal."]
+  - [How much does length matter?, "GRPO averages token contributions within each response. Dr. GRPO uses a fixed normalization factor, changing how responses of different lengths contribute to the update."]
+
+regions:
+  - label: Training Explorer
+    box: [0, 0, 27, 100]
+    title: Look across the run
+    text: Each position around the circle is a training step. Follow each metric around the ring to find changes in response length, reward or clipping.
+    measure: GRPO on MATH
+    values: [[Steps, "1,249"], [Step pictured, "310"]]
+  - label: Step Inspector
+    box: [27, 0, 29, 100]
+    title: Compare answers to one question
+    text: Each row represents a sampled response. The colored tokens connect the answer to the objective calculation. Try another group in the live tool above.
+    measure: Guided example from the paper
+    values: [[Step, 242], [Prompt, 2], [Answer, 17]]
+    ref: [Section 5.1, 4]
+  - label: Algorithm Explainer
+    box: [56, 0, 44, 100]
+    title: Trace the objective back to a token
+    text: This panel breaks the objective into terms. In the paper’s step 242 example, every answer tied, so the selected token had zero advantage.
+    measure: Step 242 · token “17”
+    values: [[Reward, "1.00"], [Advantage, "0.000"], [Token objective, "0.000"]]
+    ref: [Figure 2, 3]

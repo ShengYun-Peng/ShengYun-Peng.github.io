@@ -1,5 +1,25 @@
+- venue: "AAAI Conference on Artificial Intelligence"
+  venue-shorthand: AAAI
+  years:
+    - year: 2027
+      url: https://aaai.org/conference/aaai/aaai-27/
+
 - venue: "SIAM International Conference on Data Mining"
   venue-shorthand: SDM
   years:
     - year: 2024
       url: https://www.siam.org/conferences/cm/conference/sdm24
+
+- venue: "Workshop on Adversarial Robustness in the Real World"
+  venue-shorthand: AROW
+  venue-at: ICCV
+  years:
+    - year: 2023
+      url: https://iccv23-arow.github.io/
+
+- venue: "Workshop on New Frontiers in Adversarial Machine Learning"
+  venue-shorthand: AdvML Frontiers
+  venue-at: ICML
+  years:
+    - year: 2023
+      url: https://advml-frontier.github.io/past/icml2023/

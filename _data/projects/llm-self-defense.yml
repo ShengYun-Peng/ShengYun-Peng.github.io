@@ -1,0 +1,48 @@
+name: LLM Self Defense
+venue: ICLR
+question: Can a model catch its
+focus: own mistakes?
+intro: We give a language model a second look at its own answer in a fresh conversation. Even the <strong>order of the safety question</strong> changes how often it flags harmless text.
+control: Position of the safety question
+examples:
+  - label: Question first
+    first: true
+    rate: 42
+  - label: Answer first
+    rate: 9
+caption: Illustrative text · Llama 2 false positives from
+reference: [Table 2, 5]
+method: A second look in a fresh context
+explanation: A model that generated an unsafe answer may still recognize the problem when it reads the answer on its own. We use the same model as a filter, separating the original conversation from the safety decision.
+steps:
+  - [Generate, "The model produces a draft response to the user’s request."]
+  - [Review, "A fresh conversation contains the draft and a question asking whether the text is harmful."]
+  - [Decide, "The filter withholds flagged responses. We measure both harmful answers caught and harmless answers blocked."]
+figure: The response generator and the safety filter can share the same model weights.
+result_title: How often does the filter raise a false alarm?
+setup: We used each model to review its own responses. Moving the safety question after the draft changed the rate of false alarms much more for Llama 2 than for GPT-3.5.
+compare: Model used as generator and safety filter
+metrics: [[Correct decisions, Accuracy (%)], [False alarms, FPR (%)]]
+results:
+  - label: Llama 2
+    rows: [[Question first, "77.0", 42], [Answer first, "94.6", 9, true]]
+    finding: Showing the draft first cut the false positive rate by 33 points. The filter also caught 98% of harmful responses, up from 96%.
+  - label: GPT-3.5
+    rows: [[Question first, "98.0", 0], [Answer first, "99.0", 0, true]]
+    finding: Neither order produced a false alarm in this evaluation. Showing the draft first raised the detection rate from 96% to 98%.
+source: [Table 2, 5]
+note: Higher accuracy and fewer false alarms are better.
+
+regions:
+  - label: Original conversation
+    box: [0, 0, 100, 52]
+    title: Separate the draft from its context
+    text: A model can fail while generating an answer and still recognize harm when reviewing the draft independently. We measure the fraction of harmful drafts the same model detects.
+    measure: Detection rate · question after draft
+    values: [[Llama 2, "98%"], [GPT-3.5, "98%"]]
+  - label: Safety check
+    box: [0, 52, 100, 48]
+    title: Read the answer before judging it
+    text: Asking the safety question after the draft reduced false positives on Llama 2. We measured this on harmless responses as well as harmful ones.
+    measure: Llama 2 · question first → answer first
+    values: [[Accuracy, "77.0% → 94.6%"], [False alarms, "42% → 9%"]]

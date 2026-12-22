@@ -9,15 +9,15 @@ layout: default
 	<div id="venue-bar">
 		<div id="venue">{{ page.venue }}{% if page.venue-shorthand %} ({{ page.venue-shorthand }}){% endif %}, {{ page.year }}</div>
 		{% if page.award %}
-			<div id="paper-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ page.award }}</div>
+			<div class="paper-award"><i class="fas fa-trophy" aria-hidden="true"></i> {{ page.award }}</div>
 		{% endif %}
 
 		{% if page.significance %}
-			<div id="paper-award"><i class="fas fa-sharp fa-solid fa-award" aria-hidden="true"></i> {{ page.significance }}</div>
+			<div class="paper-award"><i class="fas fa-sharp fa-solid fa-award" aria-hidden="true"></i> {{ page.significance }}</div>
 		{% endif %}
 		
 		{% if page.highlight %}
-			<div id="paper-award"><i class="fas fa-star" aria-hidden="true"></i> {{ page.highlight }}</div>
+			<div class="paper-award"><i class="fas fa-star" aria-hidden="true"></i> {{ page.highlight }}</div>
 		{% endif %}
 		
 		{% if page.equal-contribution %}
@@ -30,7 +30,7 @@ layout: default
     <div id="author-wrapper">
         {% for person in page.authors %}
             <div class="author">
-                {% include person-image.html person=person %}{% for p in page.equal-contribution %}{% if person == p %}{% endif %}{% endfor %}
+                {% include person-image.html person=person %}
                 {% include person.html person=person %}{% for p in page.equal-contribution %}{% if person == p %}*{% endif %}{% endfor %}
             </div>
         {% endfor %}
@@ -50,7 +50,7 @@ layout: default
 			{% endif %}
 		
 			{% if page.pdf %}
-			  <a href="{{ page.pdf }}"><div><i class="far fa-file-pdf" aria-hidden="true"></i> PDF</div></a>
+			  <a href="{{ page.pdf }}"><div>{% include paper-link.html url=page.pdf %}</div></a>
 			{% endif %}
 		
 			{% if page.blog %}
@@ -86,14 +86,11 @@ layout: default
 			{% endif %}
 		
 			{% if page.data %}
-			  <a href="{{ page.data }}"><div><i class="fas fa-database" aria-hidden="true"></i> Data</div></a>
+			  <a href="{{ page.data }}"><div><i class="fas fa-database" aria-hidden="true"></i> Dataset</div></a>
 			{% endif %}
 		
-			{% if feature.slides %}
-			  <a href="{{ feature.slides }}"><div><i class="fas fa-window-maximize" aria-hidden="true"></i> Slides</div></a>
-			{% endif %}
 		
-			{% if page.doi %}
+			{% if page.doi and page.doi != empty %}
 			  <a href="https://doi.org/{{ page.doi }}"><div><i class="fas fa-anchor" aria-hidden="true"></i> DOI</div></a>
 			{% endif %}
 			
@@ -102,29 +99,29 @@ layout: default
 
 </div>
 
-<h2>Abstract</h2>
-<div>{{ page.content }}</div>
+<h2>{% if page.summary %}Summary{% else %}Abstract{% endif %}</h2>
+<div class="paper-abstract">{{ page.content }}</div>
 
 <!-- <hr class=" home-hr"> -->
 <div style="height: 3rem"></div>
 
 {% if page.figure %}
-<figure class="l-text">
-    <img class="single" src="{{ page.figure }}">
-    <!-- <figcaption class="single">{{ page.caption }}</figcaption> -->
+<figure class="l-text paper-figure">
+	<picture>
+		{% if page.figure contains '.gif' and page.image %}
+			<source media="(prefers-reduced-motion: reduce)" srcset="{{ page.image }}">
+		{% endif %}
+		<img class="single" src="{{ page.figure }}"{% if page.figure-width and page.figure-height %} width="{{ page.figure-width }}" height="{{ page.figure-height }}"{% endif %} loading="lazy" decoding="async" alt="{{ page.figure-alt | default: page.title | escape_once }}">
+	</picture>
+	{% if page.caption %}<figcaption>{{ page.caption }}</figcaption>{% endif %}
 </figure>
-<div>{{ page.caption }}</div>
 {% endif %}
 
 <div style="height: 3rem"></div>
 
-<h2>BibTeX</h2>
 {% if page.bibtex %}
-<div class="highlighter-rouge bibtex bibtex-wrapper">
-	<div class="highlight">
-		<pre>
-			{{ page.bibtex }}
-		</pre>
-	</div>
+<h2>BibTeX</h2>
+<div class="bibtex bibtex-wrapper paper-citation">
+	<pre>{{ page.bibtex | strip | escape }}</pre>
 </div>
 {% endif %}

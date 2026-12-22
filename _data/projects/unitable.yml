@@ -1,0 +1,73 @@
+name: UniTable
+question: How does a picture become a
+focus: usable table?
+intro: UniTable reads a table image three ways. It predicts <strong>how the cells fit together, where they are and what they say.</strong>
+control: Inspect a layer of a recognized table
+examples:
+  - label: Structure
+    layer: structure
+    detail: One header spans two rows. Another spans two columns. The structure model predicts these relationships as HTML tags.
+  - label: Locations
+    layer: locations
+    detail: Each box locates a cell in the original image. The two numbers in each row belong to different columns.
+  - label: Content
+    layer: content
+    detail: The content model reads each crop. Combining the text with the predicted structure gives you a table you can select and copy.
+caption: Worked example from the PhD defense
+method: Three models share one training objective
+explanation: We start with <a href="/papers/ssp-tsr">self-supervised pretraining on table images</a>. Then we represent HTML structure, cell coordinates and text as token sequences. Each model learns the same task of predicting the next token.
+movie: unitable
+description: The structure, location and content predictions come together in a single digitized table.
+result_title: How well does the table survive?
+setup: Structure-only similarity (S-TEDS) measures whether cells and spans line up. On PubTabNet we also evaluate text and structure together. On FinTabNet we measure how well the model locates cells.
+compare: Table benchmark
+results:
+  - label: PubTabNet
+    metrics: [[Structure, S-TEDS (%)], [Full table, TEDS (%)]]
+    rows:
+      - [VAST, "97.23", "96.31"]
+      - [UniTable Base, "95.63", "94.78"]
+      - [UniTable Large, "97.89", "96.50", true]
+    finding: UniTable Large gained 0.66 points over VAST on structure and 0.19 points on the full table.
+  - label: FinTabNet
+    metrics: [[Structure, S-TEDS (%)], [Cell locations, AP50 (%)]]
+    rows:
+      - [VAST, "98.63", "87.70"]
+      - [UniTable Base, "97.19", "98.99"]
+      - [UniTable Large, "98.89", "99.00", true]
+    finding: Both UniTable sizes reached about 99% AP50 on cell locations. The larger model also improved the structure score.
+source: [Table 1, 5]
+note: Published benchmark scores. Higher is better.
+
+regions:
+  - label: Visual encoder
+    box: [0, 30, 39, 43]
+    title: Learn the layout before reading
+    text: Pretraining on unlabeled table images helped the encoder recognize borders and repeated patterns. We measured this effect over four SynthTabNet subsets and two model sizes.
+    measure: Mean structure similarity
+    values: [[No pretraining, "84.04%"], [1M images, "98.44%"], [2M images, "99.18%"]]
+    ref: [Table 2, 8]
+  - label: Structure
+    box: [42, 3, 35, 42]
+    title: Reconstruct the spanning headers
+    text: HTML tokens encode how many rows and columns each cell occupies. Structure-only evaluation ignores the characters inside each cell.
+    measure: PubTabNet · S-TEDS
+    values: [[Base, "95.63%"], [Large, "97.89%"]]
+  - label: Cell locations
+    box: [42, 45, 35, 22]
+    title: Find each cell
+    text: The location decoder predicts the corners of each bounding box. These coordinates let the content model read one cell at a time.
+    measure: FinTabNet · AP50
+    values: [[VAST, "87.70%"], [UniTable Large, "99.00%"]]
+  - label: Cell content
+    box: [42, 67, 35, 31]
+    title: Attach text to the correct cells
+    text: The content decoder turns each crop into characters. Full-table TEDS measures both the structure and the recovered text.
+    measure: PubTabNet · full-table TEDS
+    values: [[Base, "94.78%"], [Large, "96.50%"]]
+  - label: Final table
+    box: [78, 31, 22, 44]
+    title: Assemble the predictions
+    text: Each predicted box connects a text sequence to a cell. The two spanning headers survive the conversion to an editable table.
+    measure: UniTable Large · PubTabNet
+    values: [[Structure, "97.89%"], [With text, "96.50%"]]

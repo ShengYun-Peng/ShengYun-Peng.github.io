@@ -1,0 +1,71 @@
+name: VeriWorld
+venue: NeurIPS
+question: Can an agent find its way through a
+focus: 3D world?
+intro: We built <strong>11 spatial reasoning tasks</strong> in Unreal Engine 5. After each run, the simulator checks what the agent actually did.
+control: Choose a simulated task
+examples:
+  - label: Maze
+    clip: MazeNavFPS
+    heading: Find the exit
+    detail: From a first-person view, follow a route through a 3 × 3 maze. Each turn changes what you can see.
+  - label: Folding
+    clip: BoxFold
+    heading: Fold a cube
+    detail: Start with a flat net. Watch how each fold changes the position of the remaining faces.
+  - label: Billiards
+    clip: Billiards
+    heading: Line up a shot
+    detail: Watch the cue ball hit the target ball. The engine simulates the collision and checks where the ball ends up.
+caption: Scripted task demonstrations from VeriWorld
+method: How do we know the agent succeeded?
+explanation: A screenshot can make a shot look close. The simulator knows whether the ball went into the pocket. VeriWorld connects a precise definition of success to the state of a running 3D scene.
+steps:
+  - [Define the task, "A Lean 4 specification describes success and establishes that the task is solvable."]
+  - [Build the world, "A seed determines the scene. The agent sees the result of each action and chooses what to do next."]
+  - [Check the outcome, "The runtime checks the final state against the task rules. Every agent faces the same test."]
+figure: From a task specification to a runnable scene and a verified outcome.
+result_title: How much should the agent plan at once?
+setup: Each model tried 30 mazes at three sizes. We kept the total move budget fixed and changed how many moves the model could request in one reply. Switch the observations to see what happens when we also give it distances to the walls.
+compare: Observations given to the agent
+metrics: [[One move, Success (%)], [3–6 moves, Success (%)]]
+results:
+  - label: View + position
+    rows:
+      - [Gemini 3.1 Pro, 57, 93]
+      - [Sonnet 4.6, 70, 83]
+      - [GPT-5.2, 43, 67]
+      - [GPT-4.1, 33, 47]
+      - [Pooled, 51, 72, true]
+    finding: All four models solved more mazes when they could plan several moves at once. Pooled success rose by 21 percentage points.
+  - label: Add wall distances
+    rows:
+      - [Gemini 3.1 Pro, 57, 97]
+      - [Sonnet 4.6, 37, 73]
+      - [GPT-5.2, 43, 60]
+      - [GPT-4.1, 33, 67]
+      - [Pooled, 42, 74, true]
+    finding: Even with wall distances, the number of moves per reply mattered. Pooled success rose from 42% to 74%.
+source: [Table 4, 10]
+note: Grid mazes · 3 × 3, 4 × 4 and 5 × 5. The first condition includes position history. Higher is better.
+
+regions:
+  - label: Task specification
+    box: [1, 0, 54, 39]
+    title: Start with a solvable instance
+    text: A formal predicate defines success. A generator creates the scene parameters from a seed, so different agents can attempt the same maze.
+    measure: Maze evaluation
+    values: [[Grid sizes, "3 × 3 to 5 × 5"], [Seeds per size, 10], [Mazes per condition, 30]]
+    ref: [Sections 3.1–3.2, 4]
+  - label: 3D simulator
+    box: [63, 0, 37, 46]
+    title: What can the agent observe?
+    text: Unreal Engine renders each move. In one evaluation we added distances to the walls in four directions. Extra information alone did not guarantee better navigation.
+    measure: Single-move success across four models
+    values: [[View and position, "51%"], [With distances, "42%"]]
+  - label: Action loop
+    box: [0, 46, 100, 54]
+    title: Plan more moves per reply
+    text: The agent sees a fresh screenshot and action log after a turn. Keeping the total move budget fixed, we let it plan up to six moves before the next observation.
+    measure: One move → multiple moves
+    values: [[View and position, "51% → 72%"], [With distances, "42% → 74%"]]

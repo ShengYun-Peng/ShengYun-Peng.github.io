@@ -1,0 +1,10 @@
+<div class="segments" aria-hidden="true">
+  {% assign stage = forloop.index %}
+  {% for part in examples %}<span{% if forloop.index <= stage %} class="current"{% endif %}></span>{% endfor %}
+</div>
+<h3>{{ example.change }}</h3>
+<p class="cue">{{ example.size }}M parameters</p>
+<div class="outcomes">
+  <p><strong>Clean</strong>{{ example.clean }}%</p>
+  <p><strong>PGD10-4</strong>{{ example.robust }}%</p>
+</div>

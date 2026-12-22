@@ -6,7 +6,7 @@ id: <name>
 
 # cover
 feature-title: 
-feature-description: <b> ShengYun Peng </b>, Duen Horng Chau
+feature-description: <b>ShengYun Peng</b>, Duen Horng Chau
 image: /images/featured/
 featured: true
 feature-order:

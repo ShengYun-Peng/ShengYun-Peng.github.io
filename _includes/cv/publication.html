@@ -1,9 +1,4 @@
-<!-- {% if selectedBoolForBibtex != true %}
-<div class="cv-left-date">
-	{% case pub.type %}{% when "journal" %}J{% when "conference" %}C{% when "workshop" %}W{% when "poster" %}P{% when "demo" %}D{% when "misc" %}M{% endcase %}{{ forloop.rindex }}
-</div>
-{% endif %} -->
-
+{% assign bibtex_id = 'bibtex-' | append: pub.slug %}
 <div class="pub-title">
 {% if pub.url %}
 	<a href="{{ pub.url }}">{{ pub.title }}</a>
@@ -27,11 +22,7 @@
 <div class="pub-misc">
 {% if pub.url or pub.pdf or pub.coming-soon %}
 
-	<!-- {% if pub.coming-soon == true %}
-	  <a>
-	    <i class="fas fa-arrow-right" aria-hidden="true"></i> More coming soon!
-	  </a>
-	{% endif %} -->
+
 
 	{% if pub.url %}
 	  <a href="{{ pub.url }}">
@@ -47,7 +38,7 @@
 
 	{% if pub.pdf %}
 	  <a href="{{ pub.pdf }}">
-	    <i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+	    {% include paper-link.html url=pub.pdf %}
 	  </a>
 	{% endif %}
 
@@ -101,48 +92,23 @@
 
 	{% if pub.data %}
 	  <a href="{{ pub.data }}">
-	    <i class="fas fa-database" aria-hidden="true"></i> Data
-	  </a>
-	{% endif %}
-
-	{% if feature.slides %}
-	  <a href="{{ feature.slides }}">
-	    <i class="fas fa-window-maximize" aria-hidden="true"></i> Slides
+	    <i class="fas fa-database" aria-hidden="true"></i> Dataset
 	  </a>
 	{% endif %}
 
 	{% if pub.bibtex %}
-		{% if selectedBoolForBibtex == true %}
-			<a style="cursor:pointer" onclick="toggleBibtex('_{{ pub.id }}_selected')">
-				<i class="fas fa-book" aria-hidden="true"></i> BibTeX
-			</a>
-		{% endif %}
-		{% if selectedBoolForBibtex == false %}
-			<a style="cursor:pointer" onclick="toggleBibtex('_{{ pub.id }}')">
-				<i class="fas fa-book" aria-hidden="true"></i> BibTeX
-			</a>
-		{% endif %}
+		<button type="button" class="bibtex-toggle" aria-expanded="false" aria-controls="{{ bibtex_id }}" aria-label="BibTeX for {{ pub.title | escape_once }}">
+			<i class="fas fa-book" aria-hidden="true"></i> BibTeX
+		</button>
 	{% endif %}
 
-	{% if pub.doi %}
+	{% if pub.doi and pub.doi != empty %}
       <a href="https://doi.org/{{ pub.doi }}">
 	    <i class="fas fa-anchor" aria-hidden="true"></i> DOI
 	  </a>
 	{% endif %}
 
-	{% if pub.award %}
-	<a href="{{ pub.award-link }}" class="pub-award-link">
-	    <span class="cv-award">
-			<i class="fas fa-award" aria-hidden="true"></i> {{ pub.award }}
-		</span>
-	</a>
-	{% endif %}
-
-	{% if feature.award %}
-	<a href="{{ feature.award-link }}" class="pub-award-link">
-		<i class="fas fa-award" aria-hidden="true"></i> {{ feature.award }}
-	</a>
-	{% endif %}
+	{% if pub.award %}{% include award.html paper=pub %}{% endif %}
 
 	{% if pub.highlight %}
 		{% if pub.highlight-link %}
@@ -160,24 +126,9 @@
 </div>
 
 {% if pub.bibtex %}
-{% if selectedBoolForBibtex == true %}
-<div class="highlighter-rouge bibtex bibtex-wrapper" style="display: none;" id="_{{ pub.id }}_selected">
-	<div class="highlight">
-		<pre>
-			{{ pub.bibtex }}
-		</pre>
-	</div>
+<div class="bibtex bibtex-wrapper" hidden id="{{ bibtex_id }}">
+	<pre>{{ pub.bibtex | strip | escape }}</pre>
 </div>
-{% endif %}
-{% if selectedBoolForBibtex == false %}
-<div class="highlighter-rouge bibtex bibtex-wrapper" style="display: none;" id="_{{ pub.id }}">
-	<div class="highlight">
-		<pre>
-			{{ pub.bibtex }}
-		</pre>
-	</div>
-</div>
-{% endif %}
 {% endif %}
 
 <div class="cv-spacer"></div>

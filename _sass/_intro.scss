@@ -1,3 +1,5 @@
+@import "home-elements";
+
 $cv-icon-aspect-ratio: 1.33;
 
 #intro-wrapper {
@@ -18,20 +20,7 @@ $cv-icon-aspect-ratio: 1.33;
 	margin-top: 0rem;
 	font-size: 3.2rem;
 	line-height: 1.1;
-	position: relative;
-	display: inline-block;
-
-	&::after {
-		content: '';
-		position: absolute;
-		left: -0.8rem;
-		right: -0.8rem;
-		bottom: 0.3rem;
-		height: 1rem;
-		background-color: rgba(255, 150, 150, 0.35);
-		border-radius: 0.5rem;
-		z-index: -1;
-	}
+	@include home-highlight;
 }
 
 #intro-subtitle {
@@ -88,6 +77,9 @@ $cv-icon-aspect-ratio: 1.33;
 }
 
 .social-link {
+	width: 2.8rem;
+	align-items: center;
+	justify-content: center;
 	display: flex;
 	background-color: $black-025;
 	border-radius: 2.8rem;
@@ -126,29 +118,15 @@ $cv-icon-aspect-ratio: 1.33;
 }
 
 #everything-else > a {
-	background-color: #fff;
-	border: 1px solid #e0e0e0;
-	border-radius: 0.5rem;
-	padding: 0.4rem 1rem;
-	text-align: center;
-	transition: all .2s ease-in-out;
-	font-size: 1rem;
-	color: $text-color;
-	font-weight: 500;
-	white-space: nowrap;
-	box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+	@include home-button;
 }
 
 #everything-else > a:last-child {
-	color: #8a0030;
-	border-color: #e8c0cc;
-	background-color: #fdf2f5;
+	@include home-button-accent;
 }
 
 #everything-else > a:hover {
-	text-decoration: none;
-	box-shadow: 0 2px 6px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
-	transform: scale(1.03);
+	@include home-button-hover;
 }
 
 // Misc
@@ -163,14 +141,42 @@ $cv-icon-aspect-ratio: 1.33;
 	color: $text-color;
 }
 
+.social-link > img {
+	width: 21px;
+	height: 21px;
+	object-fit: contain;
+}
+
+.intro-greeting {
+	text-align: left;
+	text-wrap: balance;
+	hyphens: none;
+}
+
+.intro-school { white-space: nowrap; }
+
 .intro-logo {
 	display: inline;
-	width: 21px;
+	width: 19px;
+	height: auto;
 	vertical-align: middle;
+	padding-bottom: 5px;
 }
 
 .home-hr {
 	margin: 2.5rem 0;
+}
+
+.highlights-heading {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	align-items: baseline;
+	justify-content: space-between;
+}
+
+.highlights-heading a {
+	font-weight: 500;
 }
 
 .feature-title {
@@ -202,7 +208,7 @@ $cv-icon-aspect-ratio: 1.33;
 
 // Responsive
 @media screen and (max-width: $homepage-pre-mobile) {
-	#intro-wrapper, .feature-title, .feature-text, .intro-text, .home-hr {
+	#intro-wrapper, .highlights-heading, .feature-title, .feature-text, .intro-text, .home-hr {
 		grid-column: page !important;
 	}
 }
@@ -213,7 +219,7 @@ $cv-icon-aspect-ratio: 1.33;
 	}
 
 	#intro-title {
-		font-size: 3rem;
+		font-size: clamp(2.2rem, 11vw, 3rem);
 
 		&::after {
 			left: -0.3rem;

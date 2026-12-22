@@ -8,7 +8,7 @@ $cover-width: 26.5px;
 }
 
 .cover-wrapper-1-col {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .cover-wrapper-2-col {
@@ -21,7 +21,7 @@ $cover-width: 26.5px;
 
 .cover {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 320px minmax(0, 1fr);
   min-height: 260px;
   background-color: #fffaf5;
   border-radius: 1.25rem;
@@ -46,6 +46,11 @@ $cover-width: 26.5px;
 
 .cover.cover--in-view .cover-image > a > img:not(.slide-horizontal):not(.slide-vertical) {
   object-position: right center;
+}
+
+.cover-inner, .cover-links {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .cover-inner {
@@ -102,7 +107,7 @@ $cover-width: 26.5px;
 .cover-venue {
   font-style: italic;
   font-weight: 400;
-  color: #888;
+  color: #646464;
 }
 
 .cover-year {
@@ -183,17 +188,24 @@ $cover-width: 26.5px;
   font-weight: 500;
 }
 
-.cover-links > .pub-misc > a {
+.cover-links > .pub-misc > a, .cover-links > .pub-misc > .cv-award {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
   background-color: rgba(255,255,255,0.8);
-  color: #555;
   padding: 0.25rem 0.6rem;
   border-radius: 1rem;
   border: 1px solid rgba(0,0,0,0.08);
   margin-right: 0rem;
   transition: all .15s ease-in-out;
+}
+
+.cover-links > .pub-misc > a {
+  color: #555;
+}
+
+.cover-links > .pub-misc > a:hover .cv-award {
+  color: inherit;
 }
 
 .cover-links > .pub-misc > a:hover {
@@ -210,7 +222,7 @@ $cover-width: 26.5px;
   }
 
   .cover {
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
     margin-left: 0rem;
     width: auto;
   }
@@ -225,7 +237,7 @@ $cover-width: 26.5px;
   .cover-wrapper {
     grid-column: page;
     justify-content: left;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cover {
@@ -235,7 +247,7 @@ $cover-width: 26.5px;
     margin-bottom: 0.5rem;
     margin-left: 0rem !important;
     margin-right: 0rem !important;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 180px auto;
   }
 
@@ -251,5 +263,13 @@ $cover-width: 26.5px;
 
   .cover-inner {
     padding: 0.75rem 1rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover .cover-image > a > img {
+    transition: none;
+    object-fit: contain;
+    object-position: center !important;
   }
 }

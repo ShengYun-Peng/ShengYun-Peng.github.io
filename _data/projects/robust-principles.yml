@@ -1,0 +1,99 @@
+name: Robust Principles
+question: Can a better design make vision models
+focus: more robust?
+intro: We changed the architecture of ResNet-50 one piece at a time. Robust accuracy increased by <strong>9.06 percentage points</strong> with just half a million extra parameters.
+control: Cumulative changes to ResNet-50
+prompt: Build a more robust ResNet-50
+examples:
+  - label: Start
+    change: Original ResNet-50
+    size: "25.7"
+    clean: "56.05"
+    robust: "30.59"
+  - label: Balance
+    change: Rebalance depth and width
+    size: "25.8"
+    clean: "57.85"
+    robust: "33.87"
+  - label: Stem
+    change: Add a convolutional stem
+    size: "25.9"
+    clean: "58.00"
+    robust: "34.90"
+  - label: SE
+    change: Add squeeze-and-excitation
+    size: "26.2"
+    clean: "60.22"
+    robust: "36.43"
+  - label: SiLU
+    change: Use smoother activations
+    size: "26.2"
+    clean: "62.02"
+    robust: "39.65"
+caption: ImageNet · Fast-AT · Cumulative changes from
+reference: [Table 1, 8]
+method: Three scales of architectural design
+explanation: We held the training recipe fixed to isolate what the network design contributed. The largest jumps in this sequence came from rebalancing depth and width and changing the activation function.
+steps:
+  - [Network, "Allocate depth and width together. Each stage needs enough capacity to retain useful features."]
+  - [Block, "Use several smaller convolutions at the input so the network can combine local information before downsampling."]
+  - [Layer, "Let the network reweight its feature channels and replace abrupt activations with a smooth function."]
+figure: The design choices span the whole network, its building blocks and individual layers.
+result_title: Does the design transfer?
+setup: For each dataset we compare an original model with its robustness-adjusted version (Ra) trained under the same recipe. These comparisons use AutoAttack, a different robustness evaluation from the step-by-step example above.
+compare: Dataset
+metrics: [[Clean, Accuracy (%)], [Robust, AutoAttack (%)]]
+results:
+  - label: CIFAR-10
+    rows: [[Original, "93.25", "70.69"], [Ra, "93.27", "71.07", true]]
+    finding: With 50 million generated training images, the revised WRN-70-16 reached 71.07% robust accuracy.
+  - label: CIFAR-100
+    rows: [[Original, "70.10", "37.77"], [Ra, "70.25", "38.73", true]]
+    finding: With one million generated training images, the revised WRN-70-16 gained 0.96 points in robust accuracy.
+  - label: ImageNet
+    rows: [[Original, "67.06", "39.78"], [Ra, "71.88", "46.26", true]]
+    finding: With standard adversarial training, the revised ResNet-101 gained 6.48 points on AutoAttack and 4.82 on clean images.
+source: [Tables 2 and 3, 9]
+note: Higher is better. The evaluation budget varies by dataset.
+
+regions:
+  - label: Depth and width
+    box: [0, 0, 99, 53]
+    title: Where should capacity go?
+    text: We redistributed blocks and channels across stages. Robust accuracy rose by 3.28 points with only 0.1M additional parameters.
+    measure: ResNet-50 → rebalanced network
+    values:
+      - [Clean (%), "56.05 → 57.85"]
+      - [PGD10-4 (%), "30.59 → 33.87"]
+      - [Parameters, "25.7M → 25.8M"]
+    ref: [Table 1 · ImageNet, 8]
+  - label: Convolutional stem
+    box: [0, 53, 39, 47]
+    title: Overlap the first patches
+    text: The two dog images show how neighboring patches can overlap. Adding the convolutional stem to the rebalanced network gained another 1.03 points in robust accuracy.
+    measure: Before → after adding the stem
+    values:
+      - [Clean (%), "57.85 → 58.00"]
+      - [PGD10-4 (%), "33.87 → 34.90"]
+      - [Parameters, "25.8M → 25.9M"]
+    ref: [Table 1 · ImageNet, 8]
+  - label: Residual block
+    box: [40, 53, 23.9, 32]
+    title: Which channels matter?
+    text: Squeeze-and-excitation (SE) lets the block reweight its feature channels for each image. It improved both clean and robust accuracy in the cumulative experiment.
+    measure: Before → after adding SE
+    values:
+      - [Clean (%), "58.00 → 60.22"]
+      - [PGD10-4 (%), "34.90 → 36.43"]
+      - [Parameters, "25.9M → 26.2M"]
+    ref: [Table 1 · ImageNet, 8]
+  - label: Activation
+    box: [63.9, 55, 36.1, 36]
+    title: Smooth the activation
+    text: The final change replaced ReLU with SiLU. Robust accuracy rose by another 3.22 points while the parameter count stayed fixed.
+    measure: ReLU → SiLU
+    values:
+      - [Clean (%), "60.22 → 62.02"]
+      - [PGD10-4 (%), "36.43 → 39.65"]
+      - [Parameters, "26.2M → 26.2M"]
+    ref: [Table 1 · ImageNet, 8]

@@ -1,6 +1,7 @@
 ---
 layout: cv
 title: CV
+description: Education, experience, publications, awards, teaching, and service of ShengYun (Anthony) Peng.
 permalink: cv/
 jsarr:
 - js/scripts.js
@@ -69,19 +70,18 @@ jsarr:
 
 ## Publications
 
-{% assign selectedBoolForBibtex = false %}
 {% assign journal = site.categories.papers %}
 {% for pub in journal %}
 {% if pub.type != "misc" %}
-{% include cv/publication.html pub=pub selectedBoolForBibtex=selectedBoolForBibtex %}
+{% include cv/publication.html pub=pub %}
 {% endif %}
 {% endfor %}
 
-## Preprint
+## Preprints
 
 {% assign preprint = site.categories.papers | where: 'type', "misc" %}
 {% for pub in preprint %}
-{% include cv/publication.html pub=pub selectedBoolForBibtex=selectedBoolForBibtex %}
+{% include cv/publication.html pub=pub %}
 {% endfor %}
 
 ## Press

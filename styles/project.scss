@@ -1,0 +1,372 @@
+---
+---
+@import "variables";
+@import "home-elements";
+
+// This stylesheet is loaded only by featured paper pages.
+$wine: #8a0030;
+$paper: #fffaf5;
+$wrong: #ad2457;
+$right: #087353;
+$cover-font: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+#masthead > nav a, .paper-project .materials a, .paper-project .citation button {
+  @include home-button;
+  font-family: inherit;
+  line-height: 1.6;
+  &:hover { @include home-button-hover; }
+}
+
+#masthead > nav a, .paper-project .materials a:first-child { @include home-button-accent; }
+
+#masthead {
+  > .site-name {
+    grid-column: page-start / 7;
+    justify-self: start;
+    font-size: 24px;
+    font-weight: 900;
+    a {
+      @include home-highlight(.22em, .28em, .32em);
+      color: $near-black;
+    }
+  }
+  > nav {
+    grid-column: 7 / page-end;
+    a { margin-right: 0; }
+  }
+}
+
+#footer-left { grid-column: page; }
+
+.paper-project {
+  font-size: 18px;
+  line-height: 1.6;
+  padding-bottom: 18px;
+
+  h1, h2, h3, p, figure { margin: 0; }
+  h2, h3 { line-height: 1.25; text-wrap: balance; }
+  h2 { font-size: 32px; font-weight: 600; }
+  h3 { font: 700 21px/1.3 $cover-font; color: $title-color; }
+  p { text-wrap: pretty; }
+  .project-intro > div > p, .method > p, .results > p:not(.source), .paper-abstract p {
+    text-align: justify;
+  }
+  a, summary { text-underline-offset: 3px; }
+  summary { cursor: pointer; color: $blue; }
+  summary:hover { text-decoration: underline; }
+  summary:focus-visible { outline: 3px solid #1866b1; outline-offset: 2px; }
+  figcaption, .source { margin-top: 12px; font-size: 15px; color: $mid-gray; }
+  > section { border-top: 1px solid $border-color; padding: 40px 0; }
+  section > p:not(.source), .motivation p { margin-top: 12px; }
+}
+
+.project-intro {
+  display: grid;
+  grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  gap: 5%;
+  align-items: center;
+  padding: 40px 0;
+  .venue {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    line-height: 1.2;
+    font-size: 22px;
+    color: $mid-gray;
+    strong { color: $wine; font: 900 32px/1.2 $cover-font; }
+    span { white-space: nowrap; }
+    span:first-of-type { font-style: italic; }
+    .oral { color: $wrong; font-size: 21px; font-weight: 600; }
+  }
+  h1 {
+    color: $near-black;
+    font-size: clamp(38px, 5vw, 50px);
+    font-weight: 900;
+    line-height: 1.1;
+    text-wrap: balance;
+    margin: 16px 0;
+    span {
+      @include home-highlight(.13em, .09em, .31em);
+      white-space: nowrap;
+    }
+  }
+  > div > p { font-size: 20px; }
+  .materials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    a { display: inline-flex; align-items: center; gap: 7px; }
+  }
+}
+
+.paper-project .switch:not([hidden]) {
+  display: inline-flex;
+  gap: 8px;
+  button {
+    @include home-button;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 9px 13px;
+    &:hover { @include home-button-hover; }
+    &[aria-pressed="true"] {
+      @include home-button-accent;
+      font-weight: 700;
+      border-color: $wrong;
+      box-shadow: inset 0 0 0 .5px $wrong;
+    }
+  }
+}
+
+.paper-project .fork {
+  width: 50%;
+  margin: 7px auto;
+  &::before, &::after { content: ""; display: block; height: 14px; }
+  &::before { width: 0; margin: auto; border-left: 2px solid $silver; }
+  &::after { border: 2px solid $silver; border-bottom: none; border-radius: 6px 6px 0 0; }
+}
+
+.paper-project .comparison {
+  text-align: center;
+  background: $paper;
+  padding: 26px 18px 18px;
+  border-radius: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.1), 0 4px 16px rgba(0,0,0,.06);
+  .question {
+    display: grid;
+    align-items: center;
+    min-height: 2.5em;
+    margin: 17px 0 9px;
+    color: $near-black;
+    font: 700 24px/1.25 $cover-font;
+    text-wrap: balance;
+    mark { color: $wine; background: #ffe3ea; border-radius: 4px; padding: 0 3px; }
+  }
+  .cue { font-size: 17px; line-height: 1.35; text-wrap: balance; }
+  .outcomes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 17px;
+    line-height: 1.4;
+    p { padding: 12px 6px; text-wrap: balance; background: white; border-radius: .75rem; border: 1px solid $black-10; }
+    strong { display: block; margin-bottom: 5px; color: $wrong; }
+    p:last-child strong { color: $right; }
+  }
+  figcaption { margin-top: 16px; }
+}
+
+.paper-project .credits {
+  padding: 25px 0 27px;
+  h2 { font: 900 23px/1.3 $cover-font; }
+  h2 a, b { color: $near-black; }
+  ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 14px 0 0; padding: 0; }
+  li { position: relative; display: flex; align-items: center; gap: 7px; }
+  li a { color: $dark-gray; font-size: 16px; line-height: 1.2; padding: 9px 0; }
+  // Make the portrait and the name one tap target.
+  li a::after { content: ""; position: absolute; inset: 0; }
+  .author-image { margin: 0; width: 31px; height: 31px; flex-shrink: 0; }
+}
+
+.paper-project .motivation, .paper-project .scores, .paper-project .observations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+}
+
+.paper-project .motivation {
+  align-items: center;
+  .change {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    text-align: center;
+    font: 900 48px/1.1 $cover-font;
+    font-variant-numeric: tabular-nums;
+    span:last-child { color: $wrong; }
+    small { display: block; color: $mid-gray; margin-top: 5px; font: 500 16px/1.3 $cover-font; }
+    i { color: $mid-gray; font-size: .77em; line-height: 1.4; }
+  }
+}
+
+.paper-project .steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
+  margin: 26px 0 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  h3::before { counter-increment: step; content: counter(step) ". "; color: $wine; }
+  p { font-size: 17px; margin-top: 8px; }
+  .diagram {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    height: 132px;
+    margin-bottom: 18px;
+    font: 600 16px/1.4 $cover-font;
+    background: $paper;
+    border: 1px solid $black-10;
+    border-radius: 1rem;
+    > div:not(.fork) { display: flex; gap: 8px; align-items: center; }
+    span { padding: 5px 10px; border-radius: 6px; color: $dark-blue; background: $intro-blue; }
+    .negative { background: #fce5ec; color: $wine; }
+    .positive { background: #def4eb; color: $right; }
+    .fork { width: 85px; margin: 3px auto; }
+    .fork::before, .fork::after { height: 9px; }
+    > i { color: $mid-gray; line-height: 26px; font-size: 19px; }
+    > div:first-child + div:last-child { margin-top: 26px; }
+  }
+}
+
+.paper-project .original {
+  font-size: 16px;
+  summary { font-weight: 500; padding: 10px 0; }
+  img { height: auto; margin-top: 15px; cursor: zoom-in; }
+}
+
+.paper-project .section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paper-project .experiment {
+  margin-top: 28px;
+  > h3 { margin-bottom: 15px; }
+  .scores h3 { margin-bottom: 15px; }
+  small { font-size: 15px; color: $mid-gray; font-weight: 400; margin-left: 5px; }
+  .score {
+    display: grid;
+    grid-template-columns: 4em minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    margin-top: 8px;
+    strong { font-size: 18px; white-space: nowrap; }
+  }
+  .track { background: #f0f0f0; height: 13px; border-radius: 5px; }
+  .track span { display: block; height: 100%; border-radius: inherit; background: #969da5; }
+  .ours {
+    color: $wine;
+    font-weight: 700;
+    .track span { background: $wine; }
+  }
+  .finding { font-weight: 600; color: $title-color; margin-top: 25px; }
+}
+
+.paper-project .results:has(.switch:not([hidden])) .experiment > h3 { display: none; }
+.paper-project .observations {
+  margin-top: 24px;
+  p { margin-top: 9px; }
+  a { white-space: nowrap; font-size: 16px; }
+}
+
+.paper-project .resources {
+  padding: 0;
+  details { border-bottom: 1px solid $border-color; scroll-margin-top: 20px; }
+  summary { color: $text-color; font-size: 24px; font-weight: 600; padding: 18px 0; }
+  .paper-abstract { padding-bottom: 24px; }
+  .citation { padding-bottom: 22px; }
+  button { margin-right: 10px; }
+  [role="status"] { font-size: 15px; color: $right; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; padding: 16px; margin: 14px 0 0; background: #f9f9f9; border-radius: 6px; }
+  .more { margin: 18px 0 0; font-size: 15px; }
+  .more a:hover { text-decoration: none; }
+}
+
+@media (max-width: 950px) {
+  .project-intro {
+    gap: 3%;
+    .venue {
+      gap: 5px 12px;
+      font-size: 20px;
+      strong { font-size: 28px; }
+      .oral { font-size: 19px; }
+    }
+    .materials a { padding: 7px 11px; }
+  }
+  .paper-project .comparison {
+    padding: 20px 10px 15px;
+    .question { font-size: 23px; }
+    .outcomes { font-size: 16px; }
+  }
+  .paper-project .credits ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .paper-project .motivation .change { font-size: 42px; gap: 14px; }
+  .paper-project .section-heading h2 { max-width: 18ch; }
+}
+
+@media (max-width: $mobile) {
+  #masthead > nav a, .paper-project .citation button { font-size: 16px; }
+  .paper-project {
+    font-size: 17px;
+    .method > p, .results > p:not(.source), .paper-abstract p {
+      hyphens: auto;
+      hyphenate-limit-chars: 9 4 4;
+    }
+    h2 { font-size: 28px; }
+    h3 { font-size: 20px; }
+    > section { padding: 30px 0; }
+    .section-heading h2 { max-width: none; }
+    .switch:not([hidden]) button { min-height: 44px; padding: 8px 10px; }
+    .credits li a { padding: 12px 0; }
+    .motivation, .steps, .scores, .observations { grid-template-columns: 1fr; gap: 24px; }
+    .motivation .change { font-size: 43px; gap: 18px; }
+    .steps .diagram { margin-bottom: 12px; }
+    .steps p, .observations p { margin-top: 6px; }
+    .resources .paper-abstract { font-size: 17px; }
+  }
+  .project-intro {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px 0 30px;
+    h1 { font-size: clamp(32px, 9vw, 46px); margin: 13px 0 15px; max-width: 22ch; }
+    > div > p { font-size: 18px; max-width: 54ch; }
+    .materials {
+      margin-top: 16px;
+      a { min-height: 44px; font-size: 16px; }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .paper-project .credits {
+    h2 { font-size: 21px; }
+    ul { gap: 13px 6px; margin-top: 21px; }
+    li { flex-direction: column; text-align: center; gap: 6px; }
+    li a { padding: 0; font-size: 15px; text-wrap: balance; }
+    .author-image { width: 39px; height: 39px; }
+  }
+  .paper-project .comparison {
+    .question { font-size: 21px; }
+    .cue { font-size: 16px; }
+    .outcomes { gap: 6px; }
+  }
+}
+
+@media (max-width: 380px) {
+  .project-intro {
+    .venue {
+      gap: 5px 9px;
+      font-size: 18px;
+      strong { font-size: 25px; }
+      .oral { font-size: 18px; }
+    }
+    .materials {
+      gap: 7px;
+      a { padding: 7px 8px; gap: 5px; }
+    }
+  }
+  .paper-project .switch:not([hidden]) button { font-size: 15px; padding: 8px 6px; }
+  .paper-project .comparison .outcomes strong { font-size: 15px; }
+  .paper-project .motivation .change { font-size: 37px; gap: 12px; }
+  .paper-project .experiment small { display: block; margin: 3px 0 0; }
+}
+
+@import "project-demos";
+@import "project-figures";

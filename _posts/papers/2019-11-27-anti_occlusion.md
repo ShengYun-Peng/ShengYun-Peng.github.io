@@ -6,7 +6,7 @@ id: Anti-Occlusion
 
 # cover
 feature-title: "Anti-occlusion object tracking based on correlation filter"
-feature-description: Jun Liu, Gang Xiao, Xingchen Zhang, Ping Ye, Xingzhong Xiong, <b> ShengYun Peng </b>
+feature-description: Jun Liu, Gang Xiao, Xingchen Zhang, Ping Ye, Xingzhong Xiong, <b>ShengYun Peng</b>
 image: /images/featured/19_anti-occlusion.png
 featured: false
 feature-order: 201911
@@ -24,18 +24,21 @@ authors:
   - ShengYun Peng
 pdf: /papers/19_Anti-Occlusion.pdf
 figure: /images/papers/19_Anti-Occlusion.png
+figure-alt: "Tracking frames and response curves show the effects of occlusion, motion blur, rotation, and other changes."
+figure-width: 2031
+figure-height: 1053
 selected: false
 type: journal
 doi: "10.1007/s11760-019-01601-6"
 bibtex: |-
 
-  @article{liu2019anti,
+  @article{liu2020anti,
     title={Anti-occlusion object tracking based on correlation filter},
     author={Liu, Jun and Xiao, Gang and Zhang, Xingchen and Ye, Ping and Xiong, Xingzhong and Peng, Shengyun},
     journal={Signal, Image and Video Processing},
-    year={2019},
+    year={2020},
     volume={14},
-    pages={753-761},
+    pages={753--761},
     doi={10.1007/s11760-019-01601-6}
   }
 ---

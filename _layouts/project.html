@@ -1,0 +1,86 @@
+---
+layout: default
+stylesheet: /styles/project.css
+---
+{% assign slug = page.permalink | split: '/' | last %}
+{% assign study = site.data.projects[slug] %}
+{% assign paper = page.published-pdf | default: page.pdf | replace: '/abs/', '/pdf/' %}
+{% assign code = page.code | default: study.code %}
+{% assign video = page.video | default: study.video %}
+{% assign examples = study.examples | default: page.examples %}
+{% assign recognition = page.significance | default: page.award %}
+<article class="paper-project l-page">
+  <div class="project-intro">
+    <div>
+      <div class="venue">
+        <strong>{{ study.name }}</strong>
+        <span>{{ study.venue | default: page.venue-shorthand | default: page.venue }} {{ page.year }}</span>
+        {% if recognition %}<span class="oral"><i class="fas fa-award" aria-hidden="true"></i> {{ recognition }}</span>{% endif %}
+      </div>
+      <h1>{{ study.question }} <span>{{ study.focus }}</span></h1>
+      <p>{{ study.intro }}</p>
+      <div class="materials">
+        <a href="{{ paper }}"><i class="fas fa-file-alt" aria-hidden="true"></i> Paper</a>
+        {% if code %}<a href="{{ code }}"><i class="fas fa-code" aria-hidden="true"></i> Code</a>{% endif %}
+        {% if page.demo %}<a href="#live-demo"><i class="fas fa-play" aria-hidden="true"></i> Demo</a>{% endif %}
+        {% if page.data %}<a href="{{ page.data }}"><i class="fas fa-database" aria-hidden="true"></i> Dataset</a>{% endif %}
+        {% if video %}<a href="{{ video }}"><i class="fas fa-film" aria-hidden="true"></i> Video</a>{% endif %}
+        {% if page.poster %}<a href="{{ page.poster }}"><i class="fas fa-image" aria-hidden="true"></i> Poster</a>{% endif %}
+        <a href="#bibtex"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</a>
+      </div>
+    </div>
+
+    <figure class="comparison" data-switcher>
+      {% if study.prompt %}<h3>{{ study.prompt }}</h3>{% endif %}
+      {% include project/switch.html choices=examples label=study.control prefix="case" %}
+      <div aria-live="polite" aria-atomic="true">
+        {% for example in examples %}
+          <div id="case-{{ forloop.index }}" class="example">
+            {% include project/demos/{{ slug }}.html %}
+          </div>
+        {% endfor %}
+      </div>
+      <figcaption>{{ study.caption }}{% if study.reference %} <a href="{{ paper }}#page={{ study.reference[1] }}">{{ study.reference[0] }}</a>{% endif %}</figcaption>
+    </figure>
+  </div>
+
+  <section class="credits" aria-labelledby="paper-title">
+    <h2 id="paper-title"><a href="{% if page.doi %}https://doi.org/{{ page.doi }}{% else %}{{ page.pdf }}{% endif %}">{{ page.title }}</a></h2>
+    {% if study.venue or page.venue-shorthand %}<p class="source">{{ page.venue }} {{ page.year }}</p>{% endif %}
+    <ul>
+      {% for person in page.authors %}
+        <li>{% include person-image.html person=person %}{% include person.html person=person %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if slug == 'lrm-safety' %}
+    {% include project/recap.html %}
+  {% else %}
+    {% include project/story.html %}
+    {% if study.results %}{% include project/results.html %}{% endif %}
+  {% endif %}
+
+  <section class="resources" aria-label="Paper and citation">
+    <details id="abstract">
+      <summary>Abstract</summary>
+      <div class="paper-abstract">{{ content }}</div>
+    </details>
+    <details id="bibtex">
+      <summary>BibTeX</summary>
+      <div class="citation">
+        <button type="button" hidden><i class="far fa-copy" aria-hidden="true"></i> Copy BibTeX</button>
+        <span role="status"></span>
+        <pre>{{ page.bibtex | strip | escape }}</pre>
+      </div>
+    </details>
+    <div class="more pub-misc">
+      {% if page.pdf != paper %}<a href="{{ page.pdf }}">{% include paper-link.html url=page.pdf %}</a>{% endif %}
+      {% if page.doi %}<a href="https://doi.org/{{ page.doi }}"><i class="fas fa-anchor" aria-hidden="true"></i> DOI</a>{% endif %}
+      {% if page.award %}{% include award.html paper=page %}{% endif %}
+      {% if page.highlight %}<a href="{{ page.highlight-link }}" class="pub-award-link"><span class="cv-award"><i class="fas fa-fire" aria-hidden="true"></i> {{ page.highlight }}</span></a>{% endif %}
+    </div>
+  </section>
+  {% include project/zoom.html %}
+</article>
+<script defer src="{{ '/js/project.js' | relative_url }}"></script>

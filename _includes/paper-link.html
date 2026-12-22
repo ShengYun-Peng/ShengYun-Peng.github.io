@@ -1,0 +1,7 @@
+{% if include.url contains 'arxiv.org/abs/' %}
+	<i class="fas fa-file-alt" aria-hidden="true"></i> arXiv
+{% elsif include.url contains '.pdf' or include.url contains 'openreview.net/pdf' %}
+	<i class="fas fa-file-pdf" aria-hidden="true"></i> PDF
+{% else %}
+	<i class="fas fa-file-alt" aria-hidden="true"></i> Paper
+{% endif %}

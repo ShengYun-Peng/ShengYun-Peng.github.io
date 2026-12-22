@@ -1,5 +1,6 @@
 <head>
-  <!-- Google tag (gtag.js) -->
+  <meta charset="utf-8">
+  {% if jekyll.environment == 'production' %}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VK54DX23QS"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -8,11 +9,8 @@
 
     gtag('config', 'G-VK54DX23QS');
   </script>
-  <!-- End Google Tag Manager -->
+  {% endif %}
 
-  <meta charset="utf-8">
-  <link href="http://gmpg.org/xfn/11" rel="profile">
-  <link href="https://fonts.googleapis.com/css?family=Gaegu:300,700" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
 
   <!-- Favicon -->
@@ -24,39 +22,38 @@
   <!-- Enable responsiveness on mobile devices -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Share card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:site" content="@RealAnthonyPeng" />
-  <meta name="twitter:creator" content="@RealAnthonyPeng" />
-  <meta property="og:url" content="https://shengyun-peng.github.io/" />
-  <meta property="og:title" content="Anthony Peng" />
-  <meta property="og:description"
-    content="Anthony Peng is a CS PhD student at Georgia Tech working on making foundation models safe and reliable as their capabilities scale." />
-  <meta property="og:image" content="https://shengyun-peng.github.io/images/2022-square.jpg" />
-
-  <title>
-    {% if page.title == "Home" %}
-    {{ site.title }}
-    {% else %}
-    {{ page.title }} — {{ site.title }}
-    {% endif %}
-  </title>
+  {% assign canonical = page.url | absolute_url %}
+  {% capture page_title %}{% if page.title and page.layout != 'home' %}{{ page.title }} — {% endif %}{{ site.title }}{% endcapture %}
+  {% assign description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncatewords: 27, '…' %}
+  {% assign preview = page.figure | default: page.image | default: '/images/2022-square.jpg' %}
+  {% if preview contains '.gif' and page.image %}{% assign preview = page.image %}{% endif %}
+  {% assign preview_alt = page.figure-alt | default: 'Anthony Peng' %}
+  <title>{{ page_title | escape_once }}</title>
+  {% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="canonical" href="{{ canonical | escape }}">
+  <meta name="description" content="{{ description | escape_once }}">
+  <meta property="og:type" content="{% if page.categories contains 'papers' or page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title | escape }}">
+  <meta property="og:url" content="{{ canonical | escape }}">
+  <meta property="og:title" content="{{ page_title | escape_once }}">
+  <meta property="og:description" content="{{ description | escape_once }}">
+  <meta property="og:image" content="{{ preview | absolute_url | escape }}">
+  <meta property="og:image:alt" content="{{ preview_alt | escape }}">
+  <meta name="twitter:card" content="{% if page.figure %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:site" content="@RealAnthonyPeng">
+  <meta name="twitter:creator" content="@RealAnthonyPeng">
+  <meta name="twitter:title" content="{{ page_title | escape_once }}">
+  <meta name="twitter:description" content="{{ description | escape_once }}">
+  <meta name="twitter:image" content="{{ preview | absolute_url | escape }}">
+  <meta name="twitter:image:alt" content="{{ preview_alt | escape }}">
 
   <!-- CSS -->
   <link rel="stylesheet" href="{{ site.baseurl }}/styles.css">
+  {%- if layout.stylesheet %}
+  <link rel="stylesheet" href="{{ layout.stylesheet | relative_url }}">
+  {%- endif %}
   <!-- <link rel="stylesheet" href="styles.css"> -->
   <link href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" rel="stylesheet">
-
-  <!-- Icons -->
-  <!--  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png?v=xQdLjRyXLj">-->
-  <!--  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png?v=xQdLjRyXLj">-->
-  <!--  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png?v=xQdLjRyXLj">-->
-  <!--  <link rel="manifest" href="/icons/site.webmanifest?v=xQdLjRyXLj">-->
-  <!--  <link rel="mask-icon" href="/icons/safari-pinned-tab.svg?v=xQdLjRyXLj" color="#313131">-->
-  <!--  <link rel="shortcut icon" href="/icons/favicon.ico?v=xQdLjRyXLj">-->
-  <!--  <meta name="msapplication-TileColor" content="#313131">-->
-  <!--  <meta name="msapplication-config" content="/icons/browserconfig.xml?v=xQdLjRyXLj">-->
-  <!--  <meta name="theme-color" content="#ffffff">-->
 
   <!-- Feed -->
   {% feed_meta %}

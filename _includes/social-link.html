@@ -1,9 +1,7 @@
-<a class="social-link" href="{{ link.url }}">
-    {% if link.class %}				
-        <i class="{{ link.class }}" style="color: {{ link.color }}"></i>
-    {% else %}
-        <i class="{{ link.class }}" style="color: {{ link.color }}">
-            <img class="intro-logo" style="color: {{ link.color }}; width: 30px; padding-bottom: 5px;" src="{{ link.icon }}">
-        </i>
-    {% endif %}
+<a class="social-link" href="{{ link.url | escape }}" aria-label="{{ link.description | escape }}">
+	{% if link.class %}
+		<i class="{{ link.class }}" style="color: {{ link.color }}" aria-hidden="true"></i>
+	{% else %}
+		<img width="21" height="21" src="{{ link.icon }}" alt="">
+	{% endif %}
 </a>

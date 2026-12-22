@@ -40,7 +40,7 @@ A complete list of papers I've read.
 [Understanding and Improving Fast Adversarial Training](https://arxiv.org/abs/2007.02617)  
 
 ## 2021
-[A novel DNN tracking algorithm for structural system identification](https://www.dbpia.co.kr/Journal/articleDetail?nodeId=NODE10698003)  
+[A novel DNN tracking algorithm for structural system identification](https://www.techno-press.org/papers/19621)<br>
 [AdvRush: Searching for Adversarially Robust Neural Architectures](https://arxiv.org/abs/2108.01289)  
 [Deep Long-Tailed Learning: A Survey](https://arxiv.org/abs/2110.04596)  
 [Exploring Architectural Ingredients of Adversarially Robust Deep Neural Networks](https://arxiv.org/abs/2110.03825)  

@@ -1,0 +1,40 @@
+<figure class="figure-explorer" id="figure">
+  <div class="figure-heading" hidden>
+    <h3>Explore the figure</h3>
+    <button type="button" data-region="-1" aria-haspopup="dialog"><i class="fas fa-search-plus" aria-hidden="true"></i> Full view</button>
+  </div>
+  <div class="figure-canvas">
+    <img src="{{ page.figure | relative_url }}" alt="{{ page.figure-alt | escape }}" width="{{ page.figure-width }}" height="{{ page.figure-height }}" loading="lazy" decoding="async">
+    <div class="regions" hidden>
+      {% for region in study.regions %}
+        <button type="button" tabindex="-1" aria-label="{{ region.label | escape }}" aria-haspopup="dialog"
+          data-region="{{ forloop.index0 }}" data-box="{{ region.box | join: ' ' }}"
+          style="left:{{ region.box[0] }}%;top:{{ region.box[1] }}%;width:{{ region.box[2] }}%;height:{{ region.box[3] }}%"></button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="region-links" role="group" aria-label="Zoom into a part of the figure" hidden>
+    {% for region in study.regions %}
+      <button type="button" aria-haspopup="dialog" data-region="{{ forloop.index0 }}">{{ region.label }}</button>
+    {% endfor %}
+  </div>
+  <figcaption>{{ study.figure | default: page.figure-alt }}</figcaption>
+  {% for region in study.regions %}
+    <template>
+      <div class="evidence">
+        <h3>{{ region.title }}</h3>
+        <p>{{ region.text }}</p>
+        {% if region.values %}
+          <div class="measure">{{ region.measure }}</div>
+          <dl>
+            {% for value in region.values %}
+              <div><dt>{{ value[0] }}</dt><dd>{{ value[1] }}</dd></div>
+            {% endfor %}
+          </dl>
+        {% endif %}
+        {% assign ref = region.ref | default: study.source | default: study.reference %}
+        {% if ref %}<a class="evidence-source" href="{{ ref[2] | default: paper }}#page={{ ref[1] }}">{{ ref[0] }}</a>{% endif %}
+      </div>
+    </template>
+  {% endfor %}
+</figure>
