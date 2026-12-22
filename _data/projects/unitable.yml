@@ -17,6 +17,7 @@ caption: Worked example from the PhD defense
 method: Three models share one training objective
 explanation: We start with <a href="/papers/ssp-tsr">self-supervised pretraining on table images</a>. Then we represent HTML structure, cell coordinates and text as token sequences. Each model learns the same task of predicting the next token.
 movie: unitable
+movie_size: [1492, 736]
 description: The structure, location and content predictions come together in a single digitized table.
 result_title: How well does the table survive?
 setup: Structure-only similarity (S-TEDS) measures whether cells and spans line up. On PubTabNet we also evaluate text and structure together. On FinTabNet we measure how well the model locates cells.

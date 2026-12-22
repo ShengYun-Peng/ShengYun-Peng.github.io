@@ -1,3 +1,5 @@
+import { watchMotion } from './motion.js';
+
 // Without JavaScript, the page shows all examples and experiments.
 document.querySelectorAll('.paper-project [data-switcher]').forEach(function (group) {
   const controls = group.querySelector('.switch');
@@ -8,7 +10,6 @@ document.querySelectorAll('.paper-project [data-switcher]').forEach(function (gr
       const panel = document.getElementById(button.getAttribute('aria-controls'));
       button.setAttribute('aria-pressed', String(button === selected));
       panel.hidden = button !== selected;
-      if (panel.hidden) panel.querySelectorAll('video').forEach(video => video.pause());
     });
   }
 
@@ -178,3 +179,147 @@ function setupFigureExplorer(figure, dialog) {
 const explorer = document.querySelector('.figure-explorer');
 const zoomDialog = document.querySelector('.paper-zoom');
 if (explorer && zoomDialog && zoomDialog.showModal) setupFigureExplorer(explorer, zoomDialog);
+
+function setupBenchmark(section) {
+  const table = section.querySelector('table');
+  const detail = section.querySelector('.benchmark-detail');
+  const baseline = table.querySelector('[data-reference="scratch"]');
+  const frozen = table.querySelector('[data-reference="frozen"]');
+  const hybrid = table.querySelector('[data-reference="size"]');
+  const cells = table.querySelectorAll('[data-value]');
+  let pinned = frozen.querySelector('[data-column="Complex"]');
+
+  function compare(button) {
+    const cell = button.closest('td');
+    const row = cell.parentElement;
+    const index = cell.cellIndex;
+    const header = table.tHead.rows[0].cells[index];
+    const parameters = button.dataset.column === 'Params';
+    let reference = row === baseline ? frozen : baseline;
+    if (parameters) reference = row === hybrid ? baseline : hybrid;
+    const base = reference.cells[index].querySelector('button').dataset.value;
+    const value = button.dataset.value;
+    const difference = Number(value) - Number(base);
+    const change = (difference > 0 ? '+' : '') + difference.toFixed(parameters ? 0 : 2);
+    const unit = parameters ? 'M' : '%';
+    const metric = parameters ? 'Parameters' : header.textContent + ' tables';
+    detail.querySelector('h3').textContent = row.cells[0].textContent + ' · ' + metric;
+    detail.querySelector('strong').textContent = value + unit;
+    detail.querySelector('.delta').textContent = change + (parameters ? 'M parameters' : ' points') +
+      ' vs. ' + reference.cells[0].textContent + ' (' + base + unit + ').';
+    detail.querySelector('.model-note').textContent = row.dataset.note || '';
+    table.querySelectorAll('.comparing, .active').forEach(el => el.classList.remove('comparing', 'active'));
+    row.classList.add('comparing');
+    header.classList.add('comparing');
+    button.classList.add('active');
+  }
+
+  for (const button of cells) {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch') compare(button);
+    });
+    button.addEventListener('focus', () => compare(button));
+    button.addEventListener('click', () => {
+      pinned.setAttribute('aria-pressed', 'false');
+      pinned = button;
+      pinned.setAttribute('aria-pressed', 'true');
+      compare(pinned);
+    });
+  }
+  table.addEventListener('pointerleave', () => compare(pinned));
+  table.addEventListener('focusout', event => {
+    if (!table.contains(event.relatedTarget)) compare(pinned);
+  });
+  pinned.setAttribute('aria-pressed', 'true');
+  compare(pinned);
+  detail.hidden = false;
+}
+
+const benchmark = document.querySelector('.benchmark');
+if (benchmark) setupBenchmark(benchmark);
+
+// Use one clock for both the words and the trajectory. The omitted words
+// still have positions on the curve and can be inspected with the slider.
+document.querySelectorAll('.safety-trace').forEach(figure => {
+  const samples = JSON.parse(figure.querySelector('script').textContent);
+  const duration = Number(figure.dataset.duration);
+  const response = figure.querySelector('.trace-response');
+  const words = figure.querySelectorAll('[data-index]');
+  const plot = figure.querySelector('.trace-plot');
+  const point = plot.querySelector('.trace-point');
+  const controls = figure.querySelector('.trace-controls');
+  const toggle = controls.querySelector('button');
+  const range = controls.querySelector('input');
+  const count = controls.querySelector('.trace-count');
+  const start = samples[0][1];
+  let time = matchMedia('(prefers-reduced-motion: reduce)').matches ? duration : start;
+  let current = -1;
+  let frame;
+  let playing;
+
+  // On a phone the transcript rolls within four lines, so the moving
+  // word, plot and controls stay together without scrolling the page.
+  function followWord() {
+    if (response.scrollHeight <= response.clientHeight) return;
+    const active = response.querySelector('.spoken');
+    response.scrollTop = active.offsetTop - response.clientHeight / 2;
+  }
+
+  function render() {
+    let index = 0;
+    while (index + 1 < samples.length && samples[index + 1][1] <= time) index++;
+    const [word, at, y] = samples[index];
+    const next = samples[index + 1];
+    const progress = next ? (time - at) / (next[1] - at) : 0;
+    const height = next ? y + progress * (next[2] - y) : y;
+    plot.style.setProperty('--progress', ((index + progress) / (samples.length - 1) * 100) + '%');
+    plot.style.setProperty('--score-y', height + '%');
+    point.classList.toggle('low', height > 50);
+
+    if (current === index) return;
+    current = index;
+    let active = index;
+    while (!samples[active][0]) active--;
+    words.forEach(span => {
+      const i = Number(span.dataset.index);
+      span.classList.toggle('upcoming', i > index);
+      span.classList.toggle('spoken', i === active);
+      span.classList.toggle('risky', i === active && y > 50);
+    });
+    range.value = index + 1;
+    count.textContent = 'Word ' + (index + 1) + ' / ' + samples.length;
+    range.setAttribute('aria-valuetext', count.textContent + ', ' + (word || 'omitted') + (y > 50 ? ', riskier' : ', safer'));
+    followWord();
+  }
+
+  render();
+  controls.hidden = false;
+  point.hidden = false;
+  new ResizeObserver(followWord).observe(response);
+  const setPlaying = watchMotion(figure, enabled => {
+    cancelAnimationFrame(frame);
+    playing = enabled;
+    toggle.textContent = enabled ? 'Pause' : 'Play';
+    if (!enabled) return;
+    let previous = performance.now();
+    function animate(now) {
+      time += Math.max(0, now - previous) / 1000;
+      previous = now;
+      if (time >= duration) time = start;
+      render();
+      frame = requestAnimationFrame(animate);
+    }
+    frame = requestAnimationFrame(animate);
+  });
+
+  function seek(word) {
+    setPlaying(false);
+    time = samples[word - 1][1];
+    render();
+  }
+  toggle.addEventListener('click', () => setPlaying(!playing));
+  range.addEventListener('input', () => seek(Number(range.value)));
+  document.querySelectorAll('.trace-jump').forEach(link => {
+    link.addEventListener('click', () => seek(Number(link.dataset.word)));
+  });
+});

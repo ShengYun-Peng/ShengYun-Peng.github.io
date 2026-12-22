@@ -3,9 +3,19 @@
   <p>{{ study.explanation }}</p>
 
   {% if study.movie %}
-    <figure class="motion">
-      {% include project/movie.html clip=study.movie description=study.description %}
-      <figcaption>{{ study.description }} · PhD defense</figcaption>
+    <figure id="motion" class="motion{% if study.movie == 'safety-basin' %} basin{% endif %}">
+      {% include project/movie.html clip=study.movie description=study.description size=study.movie_size %}
+      {% if study.movie == 'safety-basin' %}
+        <figcaption>
+          <h3>Two paths from the same model</h3>
+          <p>Both runs start at the white dot. The higher the path climbs, the more attacks succeed.</p>
+          <p><strong>Harmful examples</strong>The pink path climbs out of the basin in just a few epochs.</p>
+          <p><strong>Mixed examples</strong>The green path stays near the bottom, even after ten epochs.</p>
+          <small>PhD defense · e1, e2, … mark training epochs.</small>
+        </figcaption>
+      {% else %}
+        <figcaption>{{ study.description }} · PhD defense</figcaption>
+      {% endif %}
     </figure>
   {% endif %}
 
@@ -20,7 +30,9 @@
     </ol>
   {% endif %}
 
-  {% if page.demo %}
+  {% if study.trace %}
+    {% include project/safety-trace.html %}
+  {% elsif page.demo %}
     <div class="live-demo" id="live-demo">
       <a href="{{ page.demo }}" target="_blank" rel="noopener">Open UniPO in a new tab</a>
       <div id="demo-panel">
@@ -31,7 +43,7 @@
       <summary>Explore the annotated interface from the paper</summary>
       {% include project/figure.html %}
     </details>
-  {% else %}
+  {% elsif study.regions %}
     {% include project/figure.html %}
   {% endif %}
 </section>

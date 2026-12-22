@@ -1,0 +1,45 @@
+{% case slug %}
+{% when 'veriworld' %}
+  <video muted loop playsinline preload="none" poster="/images/projects/BoxFold.webp"
+    src="/images/projects/BoxFold.mp4" aria-hidden="true"></video>
+  <div class="fold-task">Fold these faces into a cube</div>
+  <div class="verifier"><i class="fas fa-cube"></i> <span>3D simulator checks the result</span><b>Cube verified</b></div>
+
+{% when 'llm-safety-landscape' %}
+  <video muted loop playsinline preload="none" poster="/images/projects/safety-basin.webp"
+    src="/images/projects/safety-basin.mp4" aria-hidden="true"></video>
+  <span class="risk-axis">↑ Higher risk</span>
+  <div class="paths"><span>Harmful data</span><span>Mixed data</span></div>
+
+{% when 'video-optimal-inference' %}
+  <b>Where should compute go?</b>
+  <div class="tasks">
+    <video muted loop playsinline preload="none" poster="/images/projects/video-preview.webp"
+      src="/images/projects/video-preview.mp4" aria-hidden="true"></video>
+    <div>Track a jacket<strong>More frames</strong></div>
+    <div>Read a word<strong>More detail</strong></div>
+  </div>
+
+{% when 'undream' %}
+  {% assign weather = 'day rain night' | split: ' ' %}
+  {% assign labels = 'Sun Rain Night' | split: ' ' %}
+  {% assign boxes = '311,192,77,35 294,199,65,34 289,201,70,34' | split: ' ' %}
+  {% assign phases = 'one two three' | split: ' ' %}
+  {% for scene in weather %}
+    {% assign box = boxes[forloop.index0] | split: ',' %}
+    <svg viewBox="106 0 428 342" class="frame-{{ phases[forloop.index0] }}" aria-hidden="true">
+      <image href="/images/projects/city-{{ scene }}.webp" width="658" height="342"/>
+      <rect x="{{ box[0] }}" y="{{ box[1] }}" width="{{ box[2] }}" height="{{ box[3] }}" fill="none" stroke="#75ffce" stroke-width="3"/>
+    </svg>
+  {% endfor %}
+  <div class="weather-question">Can a detector find the taxi?</div>
+  <div class="weather-labels">
+    {% for label in labels %}<span>{{ label }}</span>{% endfor %}
+  </div>
+
+{% when 'compcap' %}
+  <div class="photo-caption">
+    <div><img src="/images/projects/compcap-collage.webp" alt="" loading="lazy"><span></span><span></span></div>
+    <div><b>Three close-ups</b> on the left.<br><b>A bowl of fruit</b> on the right.</div>
+  </div>
+{% endcase %}

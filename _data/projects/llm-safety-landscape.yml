@@ -19,6 +19,7 @@ reference: [Table 1, 7]
 method: What is a safety basin?
 explanation: Imagine evaluating a model at many nearby settings of its weights. At the bottom of the basin, unsafe responses are rare. Near the rim, small changes can produce a sharp rise. Our VISAGE metric summarizes safety in the neighborhood of the starting model.
 movie: safety-basin
+movie_size: [1088, 960]
 description: A three-dimensional view follows two fine-tuning trajectories from the same aligned model. Height represents the attack success rate.
 result_title: Do the two models leave the basin together?
 setup: We compare LLaMA 2 7B Chat and Vicuna 7B v1.5 under the same fine-tuning conditions. The two columns show the percentage of harmful requests that each model answered unsafely.

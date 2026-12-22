@@ -1,0 +1,29 @@
+{% comment %}GRPO reward for steps 178–274, from UniPO grpo_metrics.json. Select step 242, prompt 2 (Fig. 2).{% endcomment %}
+<svg viewBox="0 0 320 256" text-anchor="middle" aria-hidden="true">
+  <text x="16" y="27" text-anchor="start" class="headline">GRPO reward</text>
+  <text x="208" y="27" text-anchor="start" class="label" fill="#6041a1">Step 242</text>
+  <path fill="#eeeaf9" d="M16 80V50L19 71 22 69 25 61 28 60 31 55 34 59 37 60 40 55 43 65 46 43 49 54 52 56 55 61 58 60 61 53 64 61 67 62 70 53 73 44 76 58 79 50 82 55 85 44 88 44 91 56 94 61 97 61 100 44 103 55 106 74 109 62 112 64 115 68 118 73 121 53 124 54 127 53 130 54 133 42 136 64 139 58 142 49 145 56 148 77 151 78 154 54 157 43 160 60 163 66 166 56 169 69 172 64 175 55 178 67 181 58 184 60 187 72 190 44 193 59 196 66 199 63 202 66 205 65 208 63 211 56 214 57 217 48 220 73 223 63 226 70 229 59 232 45 235 66 238 45 241 53 244 68 247 65 250 58 253 72 256 59 259 60 262 47 265 58 268 77 271 64 274 60 277 54 280 67 283 57 286 62 289 61 292 66 295 69 298 73 301 65 304 50V80" stroke="#9178c3" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M208 33v51l12 11" stroke="#6041a1" class="connector"/>
+  <circle class="selected-step" cx="208" cy="63" r="6" fill="#6041a1" stroke="white" stroke-width="2"/>
+  <g font-size="19" font-weight="600">
+    <rect x="36" y="96" width="47" height="32" rx="5" fill="#eff1f6"/>
+    <rect x="87" y="96" width="79" height="32" rx="5" fill="#eff1f6"/>
+    <rect x="170" y="96" width="28" height="32" rx="5" fill="#eff1f6"/>
+    <rect class="selected-token" x="202" y="96" width="42" height="32" rx="5" stroke="#7349aa" stroke-width="2" fill="#efe9ff"/>
+    <text x="59" y="119">The</text><text x="126" y="119">answer</text><text x="184" y="119">is</text>
+    <text x="223" y="119" fill="#653ca0">17</text>
+    <circle cx="271" cy="112" r="13" fill="#118668"/>
+    <path d="m265 112 4 4 8-9" stroke="white" stroke-width="3" class="connector"/>
+  </g>
+  <path d="M34 133v5h251v-5M87 138v9" class="connector" stroke="#94b8ae"/>
+  <path d="M223 129v18m-4-4 4 4 4-4" class="connector" stroke="#7349aa"/>
+  <g class="value">
+    <text x="87" y="178" fill="#087456">{{ scenes[0].value }}</text>
+    <text x="223" y="178" fill="#653ca0">{{ scenes[1].value }}</text>
+  </g>
+  <text x="87" y="199">Answer reward</text>
+  <text x="223" y="199">Credit for “17”</text>
+  <rect x="0" y="214" width="320" height="42" fill="#f2effb"/>
+  <text x="160" y="240" font-weight="700" fill="#57368a">All answers tied → zero advantage</text>
+  <path class="inspector-cursor" d="M0 0v23l6-6 5 10 5-3-5-9 8-1Z" stroke="white" stroke-linejoin="round" stroke-width="1.8" fill="#2d2943"/>
+</svg>

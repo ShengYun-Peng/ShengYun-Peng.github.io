@@ -1,18 +1,19 @@
 <div class="cover">
 
 	<div class="cover-image">
-		{% if feature.image %}
-			{% assign image_name = feature.image | split: '/' | last | split: '.' | first %}
-			{% assign preview_path = '/images/previews/640/' | append: image_name | append: '.webp' %}
-			{% assign small_cover = site.static_files | where: 'path', preview_path | first %}
-			<a href="{{ feature.url }}" aria-label="{{ feature.title | escape_once }}">
-				<img src="{% if small_cover %}{{ preview_path }}{% else %}{{ feature.image }}{% endif %}"
-					{% if small_cover %}srcset="{{ preview_path }} 640w, /images/previews/1024/{{ image_name }}.webp 1024w"
-					sizes="(max-width: 768px) 95vw, 320px"{% endif %}
-					{% if feature.animation %}data-animation="{{ feature.animation }}"{% endif %}
-					loading="lazy" decoding="async" alt="">
+		{% assign slug = feature.permalink | split: '/' | last %}
+		{% assign study = site.data.projects[slug] %}
+		{% capture artwork %}{% if study %}{% include teaser.html %}{% endif %}{% endcapture %}
+		{% assign artwork = artwork | strip %}
+		<div class="cover-preview"{% if artwork != empty %} data-motion{% endif %}>
+			<a class="cover-art art-{{ slug }}" href="{{ feature.url }}" aria-label="{{ feature.title | escape_once }}">
+				{% if artwork != empty %}
+					{{ artwork }}
+				{% else %}
+					<img src="{{ feature.image }}" loading="lazy" decoding="async" alt="">
+				{% endif %}
 			</a>
-		{% endif %}
+		</div>
 	</div>
 
 	<div class="cover-inner">
@@ -23,7 +24,10 @@
 				{% if feature.feature-title %}<a href="{{ feature.url }}">{{ feature.feature-title }}</a>{% endif %}
 			</div>
 
-			<div class="cover-subtitle">{{ feature.feature-description }}</div>
+			<div class="cover-subtitle">
+				{% assign byline = feature.feature-description | split: ', ' %}
+				{% for author in byline %}<span>{{ author }}{% unless forloop.last %},{% endunless %}</span> {% endfor %}
+			</div>
 
 			<div class="cover-venue">
 				{% if feature.venue-shorthand %}

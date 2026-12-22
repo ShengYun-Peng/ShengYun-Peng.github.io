@@ -22,6 +22,7 @@ caption: Illustrative frames from LongVideoBench · Scores averaged over eight t
 method: Tracking a jacket and reading handwriting
 explanation: To follow a jacket across a long video, a model needs to see moments far apart. To read small handwriting, it needs enough detail in a single frame. The best use of the same compute budget changes with the question.
 movie: video-tasks
+movie_size: [1560, 742]
 description: Two examples from LongVideoBench and Perception Test show the trade-off between time coverage and spatial detail.
 takeaway: What the measurements tell us
 insights:

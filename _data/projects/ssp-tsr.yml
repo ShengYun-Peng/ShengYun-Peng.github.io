@@ -17,52 +17,35 @@ caption: Illustrative visual tokens from the PhD defense
 method: Learning the visual grammar of a table
 explanation: Unlabeled images contain clues about borders, spacing and repeated rows. A frozen tokenizer turns the complete image into target IDs. A trainable encoder sees a masked copy and learns to recover the missing IDs. We later used this idea in <a href="/papers/unitable">UniTable</a>.
 movie: masked-tables
+movie_size: [1512, 660]
 description: A masked table and its full counterpart provide the prediction and target for each hidden patch.
 result_title: Where does pretraining help most?
-setup: We compare a linear projection transformer trained from scratch with two versions that first learned from unlabeled tables. One keeps its encoder frozen during fine-tuning. The other updates all weights.
-compare: Table complexity
-results:
-  - label: Complex
-    metrics: [[Complex tables, TEDS (%)], [All tables, TEDS (%)]]
-    rows:
-      - [CNN hybrid, "94.50", "96.45"]
-      - [From scratch, "82.61", "87.07"]
-      - [SSP frozen, "95.11", "96.83", true]
-      - [SSP full, "95.02", "96.81", true]
-    finding: On complex tables the frozen encoder scored 12.50 points above the same architecture trained from scratch.
-  - label: Simple
-    metrics: [[Simple tables, TEDS (%)], [All tables, TEDS (%)]]
-    rows:
-      - [CNN hybrid, "98.31", "96.45"]
-      - [From scratch, "91.33", "87.07"]
-      - [SSP frozen, "98.48", "96.83", true]
-      - [SSP full, "98.52", "96.81", true]
-    finding: Both pretrained models passed 98% on simple tables. Updating the entire model added just 0.04 points over freezing the encoder.
+setup: Compare nine models on PubTabNet. The three LinearProj models use the same architecture. Only their training changes.
 source: [Table 1, 2]
-note: PubTabNet · TEDS measures the similarity between predicted and reference tables. Higher is better.
-
-regions:
-  - label: Prior methods
-    box: [0, 0, 100, 70]
-    title: A strong convolutional baseline
-    text: The ResNet-18 hybrid reached 96.45% overall. Tables containing spanning cells were harder than simple tables.
-    measure: CNN–transformer · TEDS
-    values: [[Simple, "98.31%"], [Complex, "94.50%"], [All, "96.45%"]]
-  - label: From scratch
-    box: [0, 70, 100, 10]
-    title: Why pretrain a linear encoder?
-    text: The model trained from scratch had more parameters than the CNN hybrid but lagged it by 11.89 points on complex tables.
-    measure: Linear projection · TEDS
-    values: [[Simple, "91.33%"], [Complex, "82.61%"], [All, "87.07%"]]
-  - label: Frozen encoder
-    box: [0, 80, 100, 8]
-    title: What can a frozen encoder already do?
-    text: We froze the pretrained visual encoder and trained only the text decoder. Structure recognition recovered even on complex tables.
-    measure: Before → after pretraining
-    values: [[Simple, "91.33 → 98.48"], [Complex, "82.61 → 95.11"], [All, "87.07 → 96.83"]]
-  - label: Full fine-tuning
-    box: [0, 88, 100, 10]
-    title: Does updating every weight help?
-    text: Fine-tuning the whole model brought a small gain on simple tables. The frozen variant retained a narrow lead overall.
-    measure: Frozen → full fine-tuning
-    values: [[Simple, "98.48 → 98.52"], [Complex, "95.11 → 95.02"], [All, "96.83 → 96.81"]]
+note: TEDS measures how closely the predicted table matches the reference. Higher scores are better. A dash means the paper did not report a value.
+benchmark:
+  columns: [Params, Simple, Complex, All]
+  rows:
+    - model: EDD
+      values: [null, "91.1", "88.7", "89.90"]
+    - model: GTE
+      values: [null, null, null, "93.01"]
+    - model: Davar-Lab
+      values: [null, "97.88", "94.78", "96.36"]
+    - model: TableFormer
+      values: [null, "98.50", "95.00", "96.75"]
+    - model: VAST
+      values: [null, null, null, "97.23"]
+    - model: CNN-transformer (ResNet-18)
+      reference: size
+      values: ["29", "98.31", "94.50", "96.45"]
+    - model: LinearProj (from scratch)
+      reference: scratch
+      values: ["124", "91.33", "82.61", "87.07"]
+    - model: LinearProj (frozen)
+      reference: frozen
+      values: ["124", "98.48", "95.11", "96.83"]
+      note: Only the text decoder changes during fine-tuning. The pretrained visual encoder stays frozen.
+    - model: LinearProj (full)
+      values: ["124", "98.52", "95.02", "96.81"]
+      note: Fine-tuning updates both the pretrained visual encoder and the text decoder.

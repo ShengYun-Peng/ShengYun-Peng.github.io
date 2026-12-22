@@ -1,0 +1,42 @@
+<section class="results benchmark" id="figure">
+  <h2>{{ study.result_title }}</h2>
+  <p>{{ study.setup }}</p>
+  <div class="benchmark-grid">
+    <table>
+      <caption>PubTabNet · TEDS (%)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Model</th>
+          {% for column in study.benchmark.columns %}<th scope="col">{{ column }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in study.benchmark.rows %}
+          <tr{% if row.reference %} data-reference="{{ row.reference }}"{% endif %}{% if row.note %} data-note="{{ row.note | escape }}"{% endif %}>
+            <th scope="row">{{ row.model }}</th>
+            {% for value in row.values %}
+              <td>
+                {% if value %}
+                  <button type="button" data-value="{{ value }}" data-column="{{ study.benchmark.columns[forloop.index0] }}" aria-pressed="false"
+                    aria-label="{{ row.model }} · {{ study.benchmark.columns[forloop.index0] }} · {{ value }}{% if forloop.first %} million parameters{% else %}%{% endif %}">
+                    {{- value -}}{% if forloop.first %}M{% endif %}
+                  </button>
+                {% else %}—{% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="benchmark-detail" hidden>
+      <div aria-live="polite" aria-atomic="true">
+        <h3></h3>
+        <strong></strong>
+        <p class="delta"></p>
+        <p class="model-note"></p>
+      </div>
+      <small><span>Hover or focus to compare. </span>Click or tap a number to pin it.</small>
+    </div>
+  </div>
+  <p class="source"><a href="{{ paper }}#page={{ study.source[1] }}">{{ study.source[0] }}</a> · {{ study.note }}</p>
+</section>

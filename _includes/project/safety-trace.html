@@ -1,0 +1,26 @@
+{% assign trace = study.trace %}
+<figure class="safety-trace" id="figure" data-duration="{{ trace.duration }}">
+  <div class="trace-card">
+    <h3>How safe is the answer so far?</h3>
+    <p class="trace-prompt"><b>Request</b> {{ trace.prompt | escape }}</p>
+    <p class="trace-response">
+      <b>Response</b>
+      {% for sample in trace.samples %}{% if sample[0] %}<span data-index="{{ forloop.index0 }}">{{ sample[0] | escape }}</span> {% endif %}{% endfor %}
+    </p>
+    <div class="trace-measure">Safety score</div>
+    <div class="trace-graph" aria-hidden="true">
+      <div><span>Safer</span><span>Riskier</span></div>
+      <div class="trace-plot">
+        {% include project/trace-line.html samples=trace.samples %}
+        <span class="trace-point" hidden></span>
+      </div>
+    </div>
+    <div class="trace-controls" hidden>
+      <button type="button">Play</button>
+      <input type="range" aria-label="Word in the response" min="1" value="1" max="{{ trace.samples.size }}">
+      <span class="trace-count"></span>
+    </div>
+  </div>
+  <figcaption>The safety score falls as the answer starts to comply, then recovers when the model refuses again. Drag the slider to inspect any word. Ellipses mark omitted text.</figcaption>
+  <script type="application/json">{{ trace.samples | jsonify }}</script>
+</figure>

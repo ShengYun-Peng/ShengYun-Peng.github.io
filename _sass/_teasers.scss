@@ -1,0 +1,255 @@
+// Artwork uses 320 × 256 coordinates. HTML labels scale with the same viewport.
+.cover-art {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  > svg { font-size: 16px; fill: currentColor; }
+  .headline { font-size: 20px; font-weight: 750; }
+  .label { font-weight: 700; font-size: 17px; }
+  .value { font-size: 29px; font-weight: 850; }
+  .connector {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    &:not([stroke-width]) { stroke-width: 2; }
+  }
+
+  // Keep corresponding labels, marks and pictures on the same three-beat cycle.
+  .frame-one, .frame-two, .frame-three { animation: highlight-frame 9s step-end infinite; }
+  .frame-two { animation-delay: -6s; }
+  .frame-three { animation-delay: -3s; }
+  .inject { animation: underline-start 6s infinite; stroke-dasharray: 180; }
+  .follow-branch { animation: reward-path 6s infinite; stroke-dasharray: 100; }
+  .correction { animation: show-reward 6s infinite; }
+  .inspector-cursor { animation: select-token 6s ease-in-out infinite; }
+  .selected-step { animation: mark-step 6s infinite; }
+  .selected-token { animation: mark-token 6s infinite; }
+  .table-focus { fill: #1ed49d; fill-opacity: .13; stroke: #00896b; stroke-width: 3; }
+  .span-five, .span-six { animation: compare-span 6s infinite; }
+  .span-six { animation-delay: -3s; }
+  path.span-five, path.span-six { animation-name: trace-span; }
+  .shield-check { animation: verify-draft 5s infinite; stroke-dasharray: 100; }
+  .accuracy-bar { fill: var(--bar-color, #7080b1); animation: change-network 7.5s infinite; }
+  g:last-of-type .accuracy-bar { --bar-color: #10866a; }
+  @for $i from 1 through 5 {
+    g:nth-of-type(#{$i}) .accuracy-bar { animation-delay: ($i - 1) * 1.5s; }
+  }
+}
+
+@keyframes highlight-frame {
+  0% { opacity: 1; }
+  33.33333% { opacity: 0; }
+}
+@keyframes underline-start {
+  0%, 6%, 100% { stroke-dashoffset: 180; }
+  26%, 93% { stroke-dashoffset: 0; }
+}
+@keyframes reward-path {
+  0%, 37% { stroke-dashoffset: 100; }
+  56%, 100% { stroke-dashoffset: -100; }
+}
+@keyframes show-reward {
+  0%, 10%, 62%, 100% { opacity: 1; }
+  26%, 44% { opacity: .78; }
+}
+@keyframes select-token {
+  0%, 100% { transform: translate(270px, 55px); opacity: 0; }
+  10%, 29% { transform: translate(210px, 63px); opacity: 1; }
+  48%, 73% { transform: translate(241px, 117px); opacity: 1; }
+  83% { transform: translate(247px, 126px); opacity: 0; }
+}
+@keyframes mark-step { 0%, 38% { r: 6px; } 18%, 25% { r: 9px; } }
+@keyframes mark-token { 50%, 85% { fill: #dbccfc; stroke-width: 3; } }
+@keyframes compare-span { 0%, 43%, 100% { opacity: 1; } 50%, 93% { opacity: .53; } }
+@keyframes trace-span {
+  0%, 46%, 100% { opacity: 1; }
+  50%, 96% { opacity: 0; }
+}
+@keyframes verify-draft {
+  0%, 62%, 94%, 100% { stroke-dashoffset: 0; }
+  15%, 40% { stroke-dashoffset: 100; }
+}
+@keyframes change-network { 3%, 16% { fill: #8a0030; } 20%, 100% { fill: var(--bar-color, #7080b1); } }
+
+// Let the simulation fill the card. Keep labels in the unused margins.
+.art-veriworld, .art-undream, .art-llm-safety-landscape, .art-video-optimal-inference {
+  &, &:hover, &:focus { background: #2b2b2d; color: white; }
+  video { pointer-events: none; }
+}
+.art-veriworld video { object-fit: cover; }
+.fold-task, .weather-question, .verifier, .weather-labels {
+  position: absolute;
+  inset-inline: 0;
+  color: white;
+  text-shadow: 0 1px 4px rgba(0,0,0,.7);
+}
+.fold-task, .weather-question {
+  top: 0;
+  padding: 5% 0 13%;
+  font-weight: 700;
+  font-size: 1.14em;
+  background: linear-gradient(#131324cf, transparent);
+}
+.verifier, .weather-labels {
+  bottom: 0;
+  padding: 12% 0 5%;
+  background: linear-gradient(transparent, #131324e8);
+}
+.verifier {
+  font-weight: 600;
+  i { margin-right: .3em; }
+  b { display: none; }
+}
+.art-veriworld.verified .verifier {
+  span { display: none; }
+  i, b { color: #9bffdc; }
+  b { display: inline; }
+}
+
+.art-undream > svg { position: absolute; inset: 0; animation-name: switch-weather; animation-timing-function: linear; }
+@keyframes switch-weather {
+  0%, 31%, 100% { opacity: 1; }
+  33.33%, 97.67% { opacity: 0; }
+}
+.weather-labels {
+  display: flex;
+  justify-content: space-evenly;
+  font-weight: 700;
+  span {
+    border-bottom: 2px solid transparent;
+    animation: weather-label 9s infinite;
+    &:nth-child(2) { animation-delay: -6s; }
+    &:nth-child(3) { animation-delay: -3s; }
+  }
+}
+@keyframes weather-label {
+  0%, 31%, 100% { color: #93ffd8; border-color: currentColor; }
+  33.33%, 97.67% { color: white; border-color: transparent; }
+}
+
+.art-llm-safety-landscape {
+  video { height: 90%; }
+  .risk-axis {
+    position: absolute;
+    top: 4%;
+    left: 5%;
+    color: white;
+    font-weight: 600;
+    font-size: .95em;
+  }
+  .paths {
+    position: absolute;
+    bottom: 4%;
+    inset-inline: 0;
+    color: white;
+    display: flex;
+    justify-content: space-evenly;
+    gap: 1em;
+    font-size: .95em;
+    span::before {
+      content: "";
+      display: inline-block;
+      width: .72em;
+      height: .72em;
+      border-radius: 50%;
+      margin-right: .4em;
+      background: #fd879e;
+    }
+    span:last-child::before { background: #89e598; }
+  }
+}
+.art-video-optimal-inference {
+  > b { display: block; padding-top: 5%; font-size: 1.2em; }
+  .tasks {
+    position: absolute;
+    inset: 19% 3% 4% -3%;
+    display: grid;
+    grid-template: 1fr 1fr / 65% minmax(0, 1fr);
+    align-items: center;
+    text-align: left;
+    video { grid-row: span 2; min-width: 0; }
+    div { font-size: .95em; }
+    strong { display: block; margin-top: .2em; color: #8ce3fa; font-size: 1.08em; }
+    div:last-child strong { color: #ffcc78; }
+  }
+}
+
+.photo-caption {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 68% 32%;
+  justify-items: center;
+  align-items: center;
+  > div:first-child {
+    position: relative;
+    height: 100%;
+    aspect-ratio: 882 / 672;
+    span {
+      position: absolute;
+      inset: 0 74% 0 0;
+      border: 4px solid #9bd8ff;
+      animation: outline-caption 6s infinite;
+      &:last-child { inset: 0 0 0 26%; border-color: #ffd47a; animation-delay: -3s; }
+    }
+  }
+  > div:last-child {
+    font-size: 1.07em;
+    line-height: 1.52;
+    b { color: #174e74; --accent: #d0ecff; animation: highlight-caption 6s infinite; }
+    b:last-child { animation-delay: -3s; color: #804b00; --accent: #ffecbf; }
+  }
+}
+@keyframes outline-caption { 0%, 45%, 100% { opacity: 1; } 50%, 95% { opacity: 0; } }
+@keyframes highlight-caption { 0%, 45%, 100% { background-color: var(--accent); } 50%, 95% { background-color: transparent; } }
+
+.stages {
+  display: grid;
+  align-items: center;
+  height: 100%;
+  padding: 3% 4% 5%;
+  b { font-size: 1.18em; }
+  div {
+    display: grid;
+    grid-template-columns: 12% 28% 60%;
+    align-items: center;
+    height: 88%;
+    text-align: left;
+    font-size: .97em;
+    border-radius: .5em;
+    animation: inspect-stage 8s infinite;
+    i { text-align: center; color: #614887; }
+    @for $i from 1 through 4 {
+      &:nth-of-type(#{$i}) { animation-delay: ($i - 1) * 2s; }
+    }
+  }
+}
+@keyframes inspect-stage { 0%, 21% { background-color: #eee9fc; color: #4f3481; } 25%, 100% { background-color: transparent; } }
+
+.trace-mini {
+  height: 100%;
+  padding: 5% 7%;
+  > b { font-size: 1.17em; }
+  .mini-plot {
+    position: absolute;
+    inset: 40% 8% 25%;
+    background: linear-gradient(#ebf9f5, white, #f8eeff);
+    svg { display: block; width: 100%; height: 100%; overflow: visible; stroke-width: 3px; }
+    i {
+      position: absolute;
+      width: .9em;
+      height: .9em;
+      transform: translate(-50%, -50%);
+      border: 2px solid white;
+      border-radius: 50%;
+      background: #188263;
+      &.frame-two { background: #924cba; }
+    }
+  }
+  .trace-phase {
+    position: absolute;
+    inset: 23% 0 0;
+    color: #17684f;
+    font-size: 1.12em;
+    &.frame-two { color: #723694; }
+    strong { position: absolute; inset-inline: 0; bottom: 8%; font-size: .97em; }
+  }
+}

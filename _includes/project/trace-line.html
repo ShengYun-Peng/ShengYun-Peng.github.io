@@ -1,0 +1,13 @@
+{% assign trace_width = include.samples.size | minus: 1 | times: 10 %}
+<svg viewBox="0 0 {{ trace_width }} 100" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="safety-colors" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="30%" stop-color="#188263"/>
+      <stop offset="70%" stop-color="#924cba"/>
+    </linearGradient>
+    <polyline id="safety-line" fill="none" vector-effect="non-scaling-stroke" stroke-linejoin="round"
+      points="{% for sample in include.samples %}{{ forloop.index0 | times: 10 }},{{ sample[2] }} {% endfor %}"/>
+  </defs>
+  <use href="#safety-line" stroke="#dad9e0"/>
+  <use class="progress-line" href="#safety-line" stroke="url(#safety-colors)"/>
+</svg>

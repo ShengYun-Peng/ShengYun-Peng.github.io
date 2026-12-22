@@ -1,4 +1,18 @@
 {% assign video_path = '/images/projects/' | append: include.clip | relative_url %}
-<video controls playsinline preload="none" poster="{{ video_path }}.webp" aria-label="{{ include.description | escape }}" src="{{ video_path }}.mp4">
-  <a href="{{ video_path }}.mp4">Watch the video</a>
-</video>
+<div class="project-movie" data-motion>
+  <video controls muted loop playsinline preload="none"
+    width="{{ include.size[0] | default: 960 }}" height="{{ include.size[1] | default: 540 }}"
+    poster="{{ video_path }}.webp" aria-label="{{ include.description | escape }}" src="{{ video_path }}.mp4">
+    <a href="{{ video_path }}.mp4">Watch the video</a>
+  </video>
+  <div class="movie-controls" hidden>
+    <button type="button" data-toggle-motion aria-label="Play video">
+      <i class="fas fa-play" aria-hidden="true"></i><i class="fas fa-pause" aria-hidden="true"></i>
+    </button>
+    <input type="range" aria-label="Video position" min="0" value="0" step="0.05" disabled>
+    <span></span>
+    <button type="button" data-expand aria-label="Full screen" hidden>
+      <i class="fas fa-expand" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>

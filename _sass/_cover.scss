@@ -1,7 +1,3 @@
-$cover-size-scalar: 30;
-$cover-height: 7px;
-$cover-width: 26.5px;
-
 .cover-wrapper {
   display: grid;
   gap: 1.5rem;
@@ -21,7 +17,7 @@ $cover-width: 26.5px;
 
 .cover {
   display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
+  grid-template-columns: 352px minmax(0, 1fr);
   min-height: 260px;
   background-color: #fffaf5;
   border-radius: 1.25rem;
@@ -31,21 +27,9 @@ $cover-width: 26.5px;
 }
 
 .cover:hover,
-.cover.cover--in-view {
+.cover:focus-within {
   text-decoration: none;
   background-color: #ffeacb;
-}
-
-.cover.cover--in-view .cover-image > a > img.slide-horizontal {
-  object-position: right center;
-}
-
-.cover.cover--in-view .cover-image > a > img.slide-vertical {
-  object-position: center bottom;
-}
-
-.cover.cover--in-view .cover-image > a > img:not(.slide-horizontal):not(.slide-vertical) {
-  object-position: right center;
 }
 
 .cover-inner, .cover-links {
@@ -57,7 +41,7 @@ $cover-width: 26.5px;
   padding: 1rem 1.5rem 1rem 0.5rem;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   flex-grow: 1;
 }
 
@@ -85,6 +69,8 @@ $cover-width: 26.5px;
   padding-bottom: 0.2rem;
   line-height: 1.4;
   font-weight: 400;
+  text-wrap: pretty;
+  span { display: inline-block; max-width: 100%; }
 }
 
 .cover-footer-wrapper {
@@ -117,63 +103,48 @@ $cover-width: 26.5px;
   text-align: right;
 }
 
-// Image container — fixed size with overflow hidden for sliding effect
 .cover-image {
-  justify-self: stretch;
-  align-self: stretch;
+  display: grid;
+  place-items: center;
   padding: 1rem;
-  overflow: hidden;
+  min-width: 0;
 }
 
-.cover-image > a {
-  display: block;
+.cover-preview {
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 0.75rem;
-  border: 1px solid rgba(0,0,0,0.06);
-  background-color: white;
+  max-width: 340px;
+  aspect-ratio: 5 / 4;
+  container-type: inline-size;
+
+  // Preserve the initial artwork without JS or when motion is disabled.
+  &:not([data-running]) * { animation-play-state: paused !important; }
 }
 
-.cover-image > a > img {
+.cover-art {
   display: block;
   position: absolute;
   inset: 0;
-  border-radius: 0;
-  border: none;
-  padding: 0;
+  overflow: hidden;
+  border-radius: .75rem;
   background-color: white;
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  max-height: 100%;
-  object-fit: cover;
-  object-position: left top;
-  transition: object-position 3s ease-in-out;
+  color: #252535;
+  text-decoration: none;
+  font: 500 5cqw/1.25 Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  &:hover, &:focus { color: #252535; text-decoration: none; }
+  img, video, > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0;
+    padding: 0;
+    border: none;
+  }
 }
 
-// Determine slide direction based on image aspect ratio via JS classes
-.cover-image > a > img.slide-horizontal {
-  object-position: left center;
-}
-
-.cover:hover .cover-image > a > img.slide-horizontal {
-  object-position: right center;
-}
-
-.cover-image > a > img.slide-vertical {
-  object-position: center top;
-}
-
-.cover:hover .cover-image > a > img.slide-vertical {
-  object-position: center bottom;
-}
-
-// Default fallback: no slide class yet
-.cover:hover .cover-image > a > img:not(.slide-horizontal):not(.slide-vertical) {
-  object-position: right center;
-}
+@import "teasers";
 
 .cover-link {
   text-decoration: none;
@@ -222,7 +193,7 @@ $cover-width: 26.5px;
   }
 
   .cover {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: clamp(262px, 34vw, 342px) minmax(0, 1fr);
     margin-left: 0rem;
     width: auto;
   }
@@ -248,28 +219,14 @@ $cover-width: 26.5px;
     margin-left: 0rem !important;
     margin-right: 0rem !important;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 180px auto;
   }
 
   .cover-image {
     width: 100%;
     padding: 0.75rem 0.75rem 0 0.75rem;
-    height: 180px;
-  }
-
-  .cover-image > a > img {
-    object-position: center center;
   }
 
   .cover-inner {
     padding: 0.75rem 1rem 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cover .cover-image > a > img {
-    transition: none;
-    object-fit: contain;
-    object-position: center !important;
   }
 }

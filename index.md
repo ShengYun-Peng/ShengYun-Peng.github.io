@@ -64,7 +64,7 @@ redirect_from: /about/
 
 <hr class="l-middle home-hr">
 
-<div class="highlights-heading l-middle">
+<div class="highlights-heading l-middle" id="research">
 	<h2 class="feature-title">Research Highlights</h2>
 	<a href="{{ '/cv/' | relative_url }}#publications">All publications <span aria-hidden="true">&rarr;</span></a>
 </div>

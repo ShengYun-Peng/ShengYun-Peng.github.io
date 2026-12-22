@@ -4,8 +4,6 @@ published: false
 title: Projects
 description: Research projects by Anthony Peng and collaborators in AI safety, machine learning, computer vision, and visualization.
 permalink: projects/
-jsarr:
-- js/covers.js
 ---
 
 <!-- Things I do, including research, academic course projects, and miscellaneous interests. -->
