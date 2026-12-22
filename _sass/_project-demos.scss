@@ -38,7 +38,7 @@
   video { width: 100%; aspect-ratio: 16/9; background: #27272a; border-radius: 12px; display: block; }
   .example video { margin: 18px auto 0; }
   .live-demo {
-    // Reserve the article's usual text width when the desktop app expands.
+    // Let the desktop demo extend past the article without widening the text.
     contain: inline-size;
     margin: 24px 0;
     display: flex;
@@ -47,19 +47,29 @@
     gap: 14px;
     #demo-panel {
       width: 100%;
-      min-width: 0;
-      overflow: auto;
+      overflow: hidden;
       border: 1px solid $border-color;
       border-radius: 12px;
+      // UniPO stacks its metrics below the rings at iframe widths under 900px.
+      @media (max-width: 999px) {
+        max-width: 900px;
+        margin-inline: auto;
+      }
       @media (min-width: 1000px) {
         --demo-width: min(1200px, calc(100vw - 64px));
         flex: 0 0 var(--demo-width);
         margin-inline: calc((100% - var(--demo-width)) / 2);
       }
     }
-    .pan-hint { font-size: 15px; color: $mid-gray; }
-    @media (min-width: 1166px) { .pan-hint { display: none; } }
-    iframe { display: block; width: 100%; min-width: 1100px; height: 760px; border: 0; }
+    iframe {
+      display: block;
+      width: 100%;
+      border: 0;
+      height: clamp(560px, 85svh, 860px);
+      // Desktop metrics are anchored to the bottom. Leave room for PPO's
+      // extra rows as well as the full-width chart and its run header.
+      @media (min-width: 1000px) { height: 1060px; }
+    }
   }
 }
 
