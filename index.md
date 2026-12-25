@@ -54,8 +54,13 @@ redirect_from: /about/
 				{% endfor %}
 			</div>
 			<div id="everything-else">
-				<a href="mailto:{{ site.email }}"><div><i class="fas fa-envelope icon-right-space" aria-hidden="true"></i>Say Hello</div></a>
+				<a id="say-hello" href="mailto:{{ site.email }}" aria-controls="email-options"><i class="fas fa-envelope icon-right-space" aria-hidden="true"></i>Say Hello</a>
 				<a href="{{ '/cv/' | relative_url }}"><div>CV</div></a>
+			</div>
+			<div id="email-options" hidden>
+				<span>{{ site.email }}</span>
+				<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ site.email | url_encode }}" target="_blank" rel="noopener">Compose in Gmail</a>
+				<button type="button" aria-live="polite">Copy email</button>
 			</div>
 		</div>
 	</div>

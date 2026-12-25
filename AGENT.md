@@ -28,7 +28,7 @@ default.html → head.html + header.html + content + footer.html
 ├── home.html    → index.md (intro + featured papers via feature.html)
 ├── cv.html      → cv.md (renders all _data/ YAML through cv/ includes)
 ├── paper.html   → individual paper detail pages
-├── project.html → interactive pages for featured papers
+├── project.html → interactive paper pages, including unfeatured projects
 ├── page.html    → blog.md, tools.md
 └── post.html    → blog posts
 ```
@@ -36,7 +36,7 @@ default.html → head.html + header.html + content + footer.html
 ### Key Includes
 
 - `feature.html` — featured publication cards with venue badges and action links
-- `project/` — interactive examples, method figures, results and videos for featured papers
+- `project/` — interactive examples, method figures, results and videos for project pages
 - `person.html` / `person-image.html` — author name/photo rendering with people.yaml lookup
 - `_includes/cv/` — 17 partials for CV section types
 
@@ -44,7 +44,9 @@ default.html → head.html + header.html + content + footer.html
 
 **Add a publication**: Create `_posts/papers/YYYY-MM-DD-slug.md` with the standard front matter (see existing papers for the template). Add author entries to `_data/people.yaml` if new collaborators. Place figure in `images/papers/`.
 
-**Featured paper pages** use `layout: project`, which loads `js/project.js`. The final part of the permalink selects `_data/projects/<slug>.yml` and `_includes/project/demos/<slug>.html`. Keep paper metadata, abstract and citation in the post. Put examples, results and their sources in the YAML file and media under `images/projects/`. RECAP keeps its original example data in the post and its custom sections in `_includes/project/recap.html`.
+**Interactive paper pages** use `layout: project`, which loads `js/project.js`. The final part of the permalink selects `_data/projects/<slug>.yml` and `_includes/project/demos/<slug>.html`. Keep paper metadata, abstract and citation in the post. Put examples, results and their sources in the YAML file and media under `images/projects/`. RECAP keeps its original example data in the post and its custom sections in `_includes/project/recap.html`.
+
+Set `video` in the post and `video_caption` in the project YAML to embed a YouTube video. For interactive demos, `demo` links to the standalone tool and `demo-embed` optionally provides a separate iframe URL. A fixed-width tool can provide an alternative for small screens and reduced motion through `compact_demo`, which selects an include under `_includes/project/`.
 
 Each interactive figure uses the paper's original image. Define `regions` in the project YAML. A `box` gives the left edge, top edge, width and height as percentages of the full image. Pair each crop with an explanation and its supporting table or figure. Check the zoomed image, mobile buttons and keyboard navigation when changing a figure.
 

@@ -1,5 +1,5 @@
 ---
-layout: paper
+layout: project
 categories: papers
 permalink: papers/skelevision
 id: skelevision

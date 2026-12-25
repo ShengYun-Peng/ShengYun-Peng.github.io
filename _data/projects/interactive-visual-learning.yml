@@ -1,0 +1,53 @@
+name: Diffusion Explainer
+question: When can you spot
+focus: the guitar?
+intro: Start with a panda playing guitar in a bamboo forest. Rewind Stable Diffusion’s <strong>50 denoising steps</strong> to see which details appear first.
+control: Rewind the panda image
+examples:
+  - label: Step 50
+    image: panda-50
+    detail: The strings cross the guitar’s sound hole, and a bamboo stalk hides part of the neck.
+  - label: Step 30
+    image: panda-30
+    detail: You can make out the panda’s face and an orange guitar, but the strings are hard to see.
+  - label: Step 1
+    image: panda-1
+    detail: Flecks of color fill the frame. The panda and the guitar are still hidden in the noise.
+caption: Panda prompt · Seed 1 · Guidance scale 7
+method: Try changing one setting at a time
+compact_demo: diffusion
+video_caption: A tour of Diffusion Explainer for the IJCAI demo.
+explanation: Compare the panda at step 50. In the full desktop demo, select the panda prompt and pause at the final step. We generated the images in advance so you can switch between settings instantly.
+steps:
+  - [Change the seed, "Select seed 2. The model starts with a different pattern of noise. Where does the guitar end up?"]
+  - [Turn off guidance, "Set the guidance scale to 0. The model now removes noise without using the prompt."]
+  - [Bring the prompt back, "Compare guidance scales 7 and 20. Watch what happens to the colors and the outlines of the bamboo."]
+figure: The paper uses a bunny holding flowers to show how the prompt, seed and timestep shape an image.
+regions:
+  - label: Text prompt
+    box: [1, 36, 40, 55]
+    title: How does the model read the prompt?
+    text: The tokenizer breaks the description into short pieces. A text encoder turns each piece into a vector that captures its meaning in context.
+    ref: [Figure 2, 3]
+  - label: Seed and timestep
+    box: [41, 23, 30, 19]
+    title: Where does the image start?
+    text: The seed fixes the pattern of noise at step 0. The slider lets you revisit any step in the same sequence.
+    measure: Settings in the figure
+    values: [[Seed, 1], [Timestep, 40]]
+    ref: [Figure 1, 2]
+  - label: Guidance
+    box: [41, 42, 35, 30]
+    title: How strongly should the text guide each step?
+    text: The model predicts noise twice, once with the prompt and once without it. The guidance scale controls how much their difference affects the next step.
+    ref: [Figure 3, 3]
+  - label: Output
+    box: [77, 28, 15, 46]
+    title: A preview at step 40
+    text: The decoder turns the current image representation into a picture. At this point the ears and bouquet are visible, but the fur is still grainy.
+    ref: [Figure 1, 2]
+  - label: Timeline
+    box: [64, 81, 35, 18]
+    title: When do the details appear?
+    text: Follow the ears from left to right. Their outline appears well before the last step, while the pink flowers sharpen near the end.
+    ref: [Figure 1, 2]

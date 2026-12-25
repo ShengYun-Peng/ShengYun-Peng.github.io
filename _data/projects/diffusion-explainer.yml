@@ -1,0 +1,54 @@
+name: Diffusion Explainer
+venue: VIS
+question: How do a few words
+focus: change an image?
+intro: Both prompts describe a bunny holding flowers. On the right, we add <strong>“in the style of cute pixar character”</strong>. Both images start from the same noise.
+control: Compare the two prompts at different denoising steps
+examples:
+  - label: Step 50
+    frames:
+      - [Original prompt, bunny-50, "A brown rabbit with white whiskers holds pink and white flowers."]
+      - [Style added, bunny-style-50, "A cartoon bunny with large eyes wears a pink flower crown and holds a bouquet."]
+    detail: The pose stays much the same. The style cue gives the bunny rounder eyes and a crown of flowers.
+  - label: Step 30
+    frames:
+      - [Original prompt, bunny-30, "A grainy rabbit with long ears and a bright bouquet."]
+      - [Style added, bunny-style-30, "A grainy bunny with dark round eyes and a band of pink between its ears."]
+    detail: Even through the noise, you can already see the larger eyes and the pink band between the ears on the right.
+caption: Seed 1 · Guidance scale 7 ·
+reference: [Figure 4, 4]
+method: Follow both prompts through denoising
+compact_demo: diffusion
+video_caption: How Stable Diffusion turns a prompt into an image.
+explanation: Use the timestep slider to find the first difference you can spot between the two bunnies. In the full desktop demo, select the underlined style phrase to open the comparison and trace each image’s path on the chart.
+figure: The bunny prompt passes through a text encoder and guides the model as it removes noise from the image representation.
+regions:
+  - label: Prompt
+    box: [0, 35, 31, 49]
+    title: What stays the same?
+    text: Both prompts ask for a bunny with large eyes and a bouquet. Selecting the style phrase in the demo pairs this prompt with a version that leaves the phrase out.
+    ref: [Figure 4, 4]
+  - label: Denoising
+    box: [31, 32, 35, 62]
+    title: Where do the words matter?
+    text: The text encoder turns the prompt into vectors. At each step the model uses those vectors to estimate how much noise to remove, so a wording change can influence the entire sequence.
+    ref: [Figure 3, 3]
+  - label: Generated image
+    box: [66, 32, 34, 66]
+    title: Look beyond the pose
+    text: Compare the fur, the eyes and the position of the flowers. The bunny stays near the center in both versions, even as the style changes.
+    ref: [Figure 4, 4]
+result_title: What helped people learn?
+setup: We asked 56 non-experts to try Diffusion Explainer and read a blog post. They rated how much each resource helped them understand specific concepts on a scale from 1 to 5.
+compare: Concepts rated by participants
+results:
+  - label: Prompts
+    metrics: [[How text guides an image, Mean rating, 5], [Changing the wording, Mean rating, 5]]
+    rows: [[Blog post, "3.55", "2.86"], [Explainer, "4.18", "4.16", true]]
+    finding: The gap was 1.30 points for understanding prompt edits and 0.63 points for understanding how text guides generation.
+  - label: Settings
+    metrics: [[Guidance scale, Mean rating, 5], [Random seed, Mean rating, 5]]
+    rows: [[Blog post, "2.91", "2.88"], [Explainer, "4.29", "4.25", true]]
+    finding: Participants rated the interactive explanation more than a point higher for both settings.
+source: [Figure 7, 4]
+note: Participants reported how much their understanding improved.

@@ -3,7 +3,7 @@
 @import "variables";
 @import "home-elements";
 
-// This stylesheet is loaded only by featured paper pages.
+// This stylesheet is loaded only by the project layout.
 $wine: #8a0030;
 $paper: #fffaf5;
 $wrong: #ad2457;
@@ -369,6 +369,7 @@ $cover-font: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @import "project-demos";
+@import "diffusion";
 @import "project-figures";
 @import "benchmark";
 @import "safety-trace";

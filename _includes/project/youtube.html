@@ -1,0 +1,8 @@
+{% comment %}Use the same watch?v= or youtu.be link as the CV.{% endcomment %}
+{% assign youtube_id = video | split: 'v=' | last | split: '/' | last | split: '?' | first | split: '&' | first %}
+<figure id="video" class="motion">
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ youtube_id | escape }}"
+    title="{{ study.name | escape }} video" width="960" height="540" loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <figcaption>{{ study.video_caption }} <a href="{{ video | escape }}">Watch on YouTube</a></figcaption>
+</figure>

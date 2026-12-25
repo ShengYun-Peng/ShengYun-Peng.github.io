@@ -1,0 +1,4 @@
+<button type="button" class="sample" data-inspect="{{ example.label }}" aria-haspopup="dialog" aria-label="Enlarge the panda image at {{ example.label | downcase }}">
+  <img src="/images/projects/diffusion/{{ example.image }}.jpg" alt="{{ example.detail | escape }}" width="256" height="256">
+</button>
+<p class="cue">{{ example.detail }}</p>

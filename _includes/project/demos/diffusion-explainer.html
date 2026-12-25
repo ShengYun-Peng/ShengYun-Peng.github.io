@@ -1,0 +1,8 @@
+<div class="scene-pair" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+  {% for frame in example.frames %}
+    <button type="button" data-inspect="{{ frame[0] }} · {{ example.label }}" aria-haspopup="dialog" aria-label="Enlarge {{ frame[0] | downcase }} at {{ example.label | downcase }}">
+      <img src="/images/projects/diffusion/{{ frame[1] }}.jpg" width="256" height="256" alt="{{ frame[2] | escape }}">
+    </button>
+  {% endfor %}
+</div>
+<p class="cue">{{ example.detail }}</p>

@@ -1,5 +1,5 @@
 ---
-layout: paper
+layout: project
 categories: papers
 permalink: papers/interactive-visual-learning
 id: interactive-visual-learning

@@ -1,0 +1,42 @@
+name: DetectorDetective
+question: Where does the detector
+focus: look?
+intro: The train looks much the same in both photos. Switch from the photos to the <strong>feature maps and heatmaps</strong> to see how small pixel changes affect Faster R-CNN.
+control: Compare a train image before and after an adversarial attack
+examples:
+  - label: Photos
+    crops: ["25 265 268 150", "25 468 268 150"]
+    detail: Look at the orange locomotive and the trees behind it. The changes are hard to spot by eye.
+  - label: Features
+    crops: ["804 608 161 96", "804 757 161 96"]
+    detail: At the P5 scale, the bright horizontal band across the train breaks up. The strongest response shifts to the right.
+  - label: Grad-CAM
+    crops: ["1198 271 257 144", "1198 478 257 144"]
+    detail: The original heatmap follows the length of the train. After the attack, a second bright spot appears above its front end.
+caption: Train example ·
+reference: [Figure 1, 2]
+method: Follow the train through Faster R-CNN
+video_caption: A walkthrough of DetectorDetective’s side-by-side comparisons.
+explanation: DetectorDetective pairs each view of the original image with the same view under attack. The feature maps show what the detector extracts at different scales. The Grad-CAM heatmaps highlight the regions that contribute most to its prediction.
+figure: The train example with the backbone selected. Compare the two rows of feature maps from P2 on the left to P6 on the right.
+regions:
+  - label: Images
+    box: [1, 17.5, 20, 56]
+    title: Start with a pair of images
+    text: The top image comes from the COCO validation set. The bottom image shows the same train after an adversarial attack made small changes to its pixels.
+    ref: [Section 2.1, 2]
+  - label: Detector
+    box: [21, 17.5, 41, 49]
+    title: Choose a stage of detection
+    text: The backbone extracts features. The region proposal network (RPN) suggests boxes that might contain objects. The region of interest (ROI) head refines the boxes and assigns labels.
+    ref: [Section 2.2, 3]
+  - label: Feature maps
+    box: [21, 66.5, 56, 32.5]
+    title: Compare one scale at a time
+    text: Brighter colors indicate a stronger response. In the top row, the train’s horizontal shape remains visible even at the coarsest scale. In the bottom row, the brightest area at P6 is concentrated on the right.
+    ref: [Section 2.2.1, 3]
+  - label: Heatmaps
+    box: [80, 17.5, 19, 56]
+    title: Where does the prediction come from?
+    text: The Grad-CAM view places warmer colors over regions that contribute more to the prediction. Look above the locomotive in the lower image to see how the highlighted area shifts.
+    ref: [Section 2.3, 4]

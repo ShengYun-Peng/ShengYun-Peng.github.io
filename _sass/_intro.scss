@@ -129,6 +129,21 @@ $cv-icon-aspect-ratio: 1.33;
 	@include home-button-hover;
 }
 
+#email-options {
+	font-size: 15px;
+	text-align: center;
+	span { display: block; user-select: all; }
+	button {
+		padding: 8px 0;
+		margin-left: 12px;
+		font: inherit;
+		color: $blue;
+		background: none;
+		border: none;
+		&:hover { text-decoration: underline; }
+	}
+}
+
 // Misc
 #intro-cv-wrapper {
 	background-color: $intro-blue;

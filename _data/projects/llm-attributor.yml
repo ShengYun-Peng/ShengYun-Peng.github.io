@@ -1,0 +1,49 @@
+name: LLM Attributor
+video_caption: Tracing generated text back to training examples in a notebook.
+question: Where did the model pick up
+focus: that phrase?
+intro: A model fine-tuned on disaster reports repeated a conspiracy theory about the Hawaii wildfires. We used LLM Attributor to trace the claim back to <strong>one post in the training data.</strong>
+control: Compare attribution scores for two answers
+examples:
+  - label: Model answer
+    phrase: dry weather
+    score: "0.3221"
+    index: 956
+    detail: The top passage describes evacuations ahead of Hurricane Hilary, far from the fires in Hawaii.
+  - label: Edited answer
+    phrase: directed-energy weapons
+    score: "1.0000"
+    index: 1388
+    detail: The top passage is a post on X spreading the same false claim about the fires.
+caption: Llama 2 · <a href="https://arxiv.org/pdf/2404.01361#page=1">Figure 1</a>
+method: Compare the training passages
+explanation: Switch between the highest and lowest scores and open a passage to see what it says. A positive score suggests that giving the passage more weight during training would make the phrase more likely. The demo uses a saved notebook run, so its scores differ slightly from Figure 1.
+figure: The blue column shows the model’s answer. The orange column shows the alternative the user entered for comparison.
+source: [Figure 1, 1, https://arxiv.org/pdf/2404.01361]
+regions:
+  - label: Selected phrases
+    box: [11, 8, 88, 20]
+    title: Keep the question fixed
+    text: The user changed only the end of the answer. The underlines mark the words whose attribution scores the two columns compare.
+  - label: Model answer
+    box: [11, 30, 44.5, 37]
+    title: Three passages score nearly alike
+    text: The blue cards list the highest-scoring passages for “dry weather.” In the notebook, hovering over “rains” highlights the two passages that contain it.
+    measure: Attribution scores
+    values: [["#956", "0.3221"], ["#1353", "0.3109"], ["#466", "0.3048"]]
+  - label: Edited answer
+    box: [56, 30, 43, 37]
+    title: Read the top source
+    text: Expanding the orange card reveals a post on X spreading the conspiracy theory. The high score helps identify where the model may have picked up the claim.
+    measure: Attribution score
+    values: [["#1388", "1.0000"]]
+  - label: Score distribution
+    box: [11, 67, 88, 32]
+    title: Look beyond the top examples
+    text: Each bar counts passages in a range of scores. Negative scores suggest the passage made the phrase less likely. The lowest-scoring passage for each phrase appears below the chart.
+    measure: Lowest attribution scores
+    values: [["Model answer", "−0.3381"], ["Edited answer", "−0.5899"]]
+takeaway: Try the Jupyter notebooks
+insights:
+  - [Disaster reports, 'Use the <a href="https://github.com/poloclub/LLM-Attributor/blob/master/disaster-demo.ipynb">wildfire notebook</a> to compare the two answers above and read the original passages.']
+  - [Financial questions, 'Open the <a href="https://github.com/poloclub/LLM-Attributor/blob/master/finance-demo.ipynb">finance notebook</a> to trace the model’s definition of an IPO to a question about stock prices.']

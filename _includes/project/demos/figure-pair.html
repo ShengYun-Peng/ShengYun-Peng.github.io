@@ -1,0 +1,12 @@
+{% comment %}Each viewBox selects a rectangle in the paper figure's original pixel coordinates.{% endcomment %}
+<div class="outcomes illustration">
+  {% for crop in example.crops %}
+    <p>
+      <b>{% if forloop.first %}{{ include.left }}{% else %}{{ include.right }}{% endif %}</b>
+      <svg viewBox="{{ crop }}" aria-hidden="true">
+        <image href="{{ page.figure | relative_url }}" width="{{ page.figure-width }}" height="{{ page.figure-height }}" />
+      </svg>
+    </p>
+  {% endfor %}
+</div>
+<p class="cue">{{ example.detail }}</p>

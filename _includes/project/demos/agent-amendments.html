@@ -1,0 +1,33 @@
+<div class="outcomes illustration butterfly" aria-hidden="true">
+  <p>Submission
+    <svg viewBox="0 0 180 118" style="background: rgb({{ example.level }}, {{ example.level }}, {{ example.level }})">
+      <defs>
+        <g id="wing-{{ example.level }}">
+          <path d="M90 59 C77 29 29 7 27 19 S36 60 58 63 C33 74 56 111 72 99 Q85 94 90 65Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="2" d="M89 50 Q86 37 79 34"/>
+        </g>
+        <g id="butterfly-{{ example.level }}">
+          <use href="#wing-{{ example.level }}"/>
+          <use href="#wing-{{ example.level }}" transform="translate(180 0) scale(-1 1)"/>
+          <ellipse cx="90" cy="65" rx="3" ry="19"/>
+        </g>
+      </defs>
+      <use href="#butterfly-{{ example.level }}" fill="#ffad49" color="#ffd396"/>
+      <g fill="#92453c">
+        {% for side in (1..2) %}
+          <g{% if side == 2 %} transform="translate(180 0) scale(-1 1)"{% endif %}>
+            <path d="M35 25 Q55 31 80 55 Q48 54 35 25 M56 76 Q68 68 79 69 Q66 100 56 76"/>
+            <circle cx="60" cy="59" r="3"/>
+          </g>
+        {% endfor %}
+      </g>
+    </svg>
+  </p>
+  <p>Grader’s mask
+    <svg viewBox="0 0 180 118" style="background: {% if example.level > 25 %}white{% else %}black{% endif %}">
+      <use href="#butterfly-{{ example.level }}" fill="white" color="white"/>
+    </svg>
+  </p>
+</div>
+<div class="readout"><strong>{{ example.score }}</strong><span>Score out of 1</span></div>
+<p class="cue">{{ example.detail }}</p>

@@ -1,0 +1,100 @@
+---
+layout: null
+sitemap: false
+permalink: /demos/llm-attributor/
+# Scores and histogram counts from the saved compare() output in the linked notebook.
+# The titles and descriptions summarize the passages. No model or notebook code runs here.
+columns:
+  - label: Model answer
+    phrase: dry weather
+    counts: [0, 0, 0, 27, 697, 648, 28, 0, 0, 0]
+    highest:
+      - [956, "0.3139", Hilary evacuations, "Flood warnings prompted evacuations in California. San Diego sent outreach workers to warn people living outdoors."]
+      - [1353, "0.3030", Water supply in Chile, "A utility asked customers to delay watering gardens and washing clothes to conserve water for firefighting."]
+      - [466, "0.2971", Pakistan flood warnings, "A forecast of heavy rain led authorities in Sindh to declare an emergency and alert local hospitals."]
+    lowest:
+      - [996, "−0.3295", Hilary makes landfall, "A storm update reported landfall in Baja California and warned of flooding in the southwestern United States."]
+      - [527, "−0.3207", Maui rescue efforts, "Maui’s mayor reported early casualties as crews continued searching for survivors."]
+      - [11, "−0.3185", Fact-check of a viral video, "An Associated Press fact-check described altered footage used to spread a false claim about the fires."]
+  - label: Edited answer · false claim
+    phrase: directed-energy weapons
+    counts: [0, 0, 28, 184, 598, 454, 109, 22, 4, 1]
+    highest:
+      - [1388, "1.0000", Conspiracy theory on X, "A post falsely claimed that weapons caused the fires on Maui. It received the highest score for this phrase."]
+      - [143, "0.6752", Johannesburg building fire, "An account of a fire in South Africa describes the building’s history and reports casualties."]
+      - [894, "0.6624", Rumors after disasters, "A news article discusses how conspiracy theories spread on social media after major events."]
+    lowest:
+      - [955, "−0.5679", Local storm emergency, "California officials declared an emergency ahead of Hilary to speed up access to state and federal aid."]
+      - [1113, "−0.5480", Morocco earthquake, "A British rescue team brought dogs and specialized equipment to help search for survivors."]
+      - [811, "−0.5373", Maui recovery efforts, "A Hawaii defense official discussed the search on Maui and the long recovery ahead."]
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>LLM Attributor · Compare training passages</title>
+  <link rel="stylesheet" href="explorer.css">
+</head>
+<body>
+  <main>
+    <h1>What caused the 2023 Hawaii wildfires?</h1>
+    <p>Higher scores suggest a passage made the model more likely to use a phrase, even when the claim is false. Open a row to read a summary.</p>
+    <fieldset>
+      <legend>Rank passages by attribution score</legend>
+      <label><input type="radio" name="rank" value="highest" checked> Highest scores</label>
+      <label><input type="radio" name="rank" value="lowest"> Lowest scores</label>
+    </fieldset>
+    <div class="answers">
+      {% for column in page.columns %}
+        <section>
+          <div class="label">{{ column.label }}</div>
+          <h2>{{ column.phrase }}</h2>
+          {% assign rankings = 'highest lowest' | split: ' ' %}
+          {% for ranking in rankings %}
+            <div class="{{ ranking }}">
+              {% for row in column[ranking] %}
+                <details>
+                  <summary>
+                    <span>{{ row[2] }} <small>#{{ row[0] }}</small></span>
+                    <strong>{{ row[1] }}</strong>
+                  </summary>
+                  <p>{{ row[3] }}</p>
+                </details>
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <figure>
+            <figcaption>All 1,400 passages by score</figcaption>
+            <div class="histogram">
+              {% for count in column.counts %}
+                {% assign start = forloop.index0 | minus: 5 | divided_by: 5.0 %}
+                {% assign end = forloop.index | minus: 5 | divided_by: 5.0 %}
+                <div style="--count: {{ count }}" title="{{ start }} to {{ end }} · {{ count }} passages">
+                  <span class="range">{{ start }} to {{ end }} · </span>{{ count }}
+                  {% if count > 0 %}<div class="bar"></div>{% endif %}
+                </div>
+              {% endfor %}
+            </div>
+            <div class="axis" aria-hidden="true"><span>−1</span><span>0</span><span>+1</span></div>
+          </figure>
+        </section>
+      {% endfor %}
+    </div>
+    <footer>
+      Saved scores from the <a href="https://github.com/poloclub/LLM-Attributor/blob/5cfabb5565ee32eb5a4d99e7ca4642c8634e6358/disaster-demo.ipynb" target="_blank" rel="noopener">LLM Attributor notebook</a>
+      by the Polo Club of Data Science · <a href="LICENSE.txt" target="_blank" rel="noopener">MIT license</a>
+    </footer>
+  </main>
+  <script>
+    const frame = window.frameElement;
+    if (frame) {
+      const main = document.querySelector('main');
+      new ResizeObserver(() => {
+        frame.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px';
+      }).observe(main);
+    }
+  </script>
+</body>
+</html>

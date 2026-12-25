@@ -1,0 +1,34 @@
+name: SkeleVision
+question: Can learning body pose help a tracker
+focus: keep up?
+intro: A patch in the background can make a tracker lose sight of a rider. We trained a second tracker to <strong>locate body joints</strong> as well as follow the person. Watch where each box goes.
+control: Compare the two trackers at different video frames
+examples:
+  - label: Frame 10
+    crops: ["92 922 276 276", "92 40 276 276"]
+    detail: Both trackers find the rider. The red and orange boxes each line up with the dashed blue outline.
+  - label: Frame 50
+    crops: ["762 921 276 276", "762 40 276 276"]
+    detail: The red box has slipped onto the patch below the rider. The orange box still surrounds the rider.
+caption: OTB2015-Person ·
+reference: [Figure 5, 10]
+method: How long does each tracker stay on target?
+explanation: We trained one SiamRPN model to predict a box around a person. We gave the other a second task during training, locating 17 keypoints such as wrists and knees. To test both trackers, we added a static pattern to the background of each video and kept the person visible.
+figure: The dashed blue boxes mark the rider’s position. The chart shows how much each tracker’s box overlaps it, from zero for a miss to one for a perfect match.
+regions:
+  - label: Tracking only
+    box: [6, 73.5, 88, 26.5]
+    title: The red box drifts away
+    text: The single-task tracker (STL) starts close to the dashed outline. By frame 50 it has locked onto a patch of background below the rider.
+  - label: With keypoints
+    box: [6, 0, 88, 26.5]
+    title: The orange box follows the rider
+    text: The multi-task tracker (MTL) still follows the rider at frame 50, even as the rider moves down and across the scene.
+  - label: Box overlap
+    box: [0, 26.5, 100, 46.5]
+    title: When does overlap reach zero?
+    text: Intersection over union (IoU) divides the area shared by the two boxes by the area they cover together. In this clip, the red curve first hits zero just before frame 30. The orange curve stays above zero until after frame 60.
+takeaway: Does the gain hold across videos?
+insights:
+  - [With a patch, 'Across 38 videos, average overlap rose from 54.29% to 57.29% with keypoint training. This comparison uses 10 attack steps of size 0.1 and a keypoint loss weight of 0.2. <a href="https://arxiv.org/pdf/2204.00734#page=13">Table 2</a>']
+  - [Without a patch, "On the original videos, the same two trackers scored 69.42% and 68.62%. Adding the second task slightly reduced average overlap on clean frames."]

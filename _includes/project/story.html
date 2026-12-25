@@ -33,17 +33,26 @@
   {% if study.trace %}
     {% include project/safety-trace.html %}
   {% elsif page.demo %}
-    <div class="live-demo" id="live-demo">
-      <a href="{{ page.demo }}" target="_blank" rel="noopener">Open UniPO in a new tab</a>
+    <div class="live-demo{% if study.compact_demo %} desktop-demo{% endif %}" id="live-demo">
+      <a href="{{ page.demo | relative_url }}" target="_blank" rel="noopener">Open {{ study.name }} in a new tab</a>
+      {% if study.compact_demo %}
+        {% include project/{{ study.compact_demo }}.html %}
+      {% endif %}
       <div id="demo-panel">
-        <iframe src="{{ page.demo-embed | default: page.demo }}" title="UniPO interactive training explorer" loading="lazy" allowfullscreen></iframe>
+        <iframe src="{{ page.demo-embed | default: page.demo | relative_url }}" title="{{ study.name | escape }} interactive demo" loading="lazy" allowfullscreen></iframe>
       </div>
     </div>
     <details class="original">
       <summary>Explore the annotated interface from the paper</summary>
       {% include project/figure.html %}
     </details>
-  {% elsif study.regions %}
+  {% endif %}
+
+  {% if study.video_caption and video %}
+    {% include project/youtube.html %}
+  {% endif %}
+
+  {% if study.regions and page.demo == nil and study.trace == nil %}
     {% include project/figure.html %}
   {% endif %}
 </section>

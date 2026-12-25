@@ -1,4 +1,4 @@
-// Interactive examples live only on featured paper pages.
+// Interactive examples and media on project pages.
 body:has(.project-movie.expanded) { overflow: hidden; }
 .paper-project {
   [hidden] { display: none !important; }
@@ -36,6 +36,16 @@ body:has(.project-movie.expanded) { overflow: hidden; }
   .original p { margin-top: 14px; }
   .motion { margin-top: 22px; }
   .motion + details { margin-top: 8px; }
+  #video, #live-demo { scroll-margin-top: 16px; }
+  .motion iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #2b2b2d;
+    border: 0;
+    border-radius: 12px;
+  }
   video { display: block; width: 100%; height: auto; background: #2b2b2d; border-radius: 12px; }
   .basin {
     display: grid;
@@ -131,9 +141,22 @@ body:has(.project-movie.expanded) { overflow: hidden; }
       @media (min-width: 1000px) { height: 820px; }
     }
   }
+  // Use the compact controls unless the full 1200px canvas fits.
+  .desktop-demo {
+    #demo-panel { display: none; }
+    @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+      #demo-panel { display: block; --demo-width: 1220px; }
+      .compact-demo { display: none; }
+    }
+  }
 }
 
 .paper-project .comparison {
+  .outcomes.illustration {
+    margin: 16px 0;
+    svg { display: block; width: 100%; margin-top: 6px; border-radius: 5px; }
+  }
+  .butterfly svg { border: 1px solid $border-color; }
   .readout {
     display: grid;
     margin: 20px 0;

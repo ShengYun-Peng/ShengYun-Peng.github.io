@@ -4,7 +4,12 @@
     <button type="button" data-region="-1" aria-haspopup="dialog"><i class="fas fa-search-plus" aria-hidden="true"></i> Full view</button>
   </div>
   <div class="figure-canvas">
-    <img src="{{ page.figure | relative_url }}" alt="{{ page.figure-alt | escape }}" width="{{ page.figure-width }}" height="{{ page.figure-height }}" loading="lazy" decoding="async">
+    <picture>
+      {% if page.figure contains '.gif' and page.image %}
+        <source media="(prefers-reduced-motion: reduce)" srcset="{{ page.image | relative_url }}">
+      {% endif %}
+      <img src="{{ page.figure | relative_url }}" alt="{{ page.figure-alt | escape }}" width="{{ page.figure-width }}" height="{{ page.figure-height }}" loading="lazy" decoding="async">
+    </picture>
     <div class="regions" hidden>
       {% for region in study.regions %}
         <button type="button" tabindex="-1" aria-label="{{ region.label | escape }}" aria-haspopup="dialog"

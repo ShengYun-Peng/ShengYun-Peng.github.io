@@ -1,0 +1,49 @@
+name: The Agent Amendments
+venue: AAAI Workshop
+question: Did the agent fail, or did
+focus: the test?
+intro: An exam asks for a butterfly on a dark background. Make the background <strong>one shade lighter</strong> and the score drops by more than half. What did the grader see?
+control: Change the background brightness on a scale from 0 to 255
+examples:
+  - label: RGB 25, 25, 25
+    level: 25
+    score: "0.97"
+    detail: The grader counts pixels brighter than 25 as part of the butterfly. It can follow the wings across the frame.
+  - label: RGB 26, 26, 26
+    level: 26
+    score: "0.37"
+    detail: Now every pixel counts as part of the butterfly. The grader sees a solid rectangle and loses track of the wings.
+caption: Illustration of the grading rule · Scores from
+reference: [Figure 4, 7]
+method: Where can an exam go wrong?
+explanation: We traced failures in Agents’ Last Exam back to four places. The task can give conflicting instructions, the environment can allow shortcuts, the agent software can lose requirements, and the grader can reject valid work.
+video_caption: How we audited and repaired Agents’ Last Exam.
+figure: The AmendMap lists 24 flaws. Each count shows how many tasks exhibited that flaw in at least one run. A single task can appear in several rows.
+source: [Figure 3, 3]
+regions:
+  - label: Task
+    box: [36, 6, 64, 15]
+    title: Two ways to measure a scan
+    text: On task 92, the supplied script and the reference images used different scan angles. We checked the submitted geometry using the reference convention so a correct calibration could pass.
+    ref: [Section 6.1, 5]
+  - label: Environment
+    box: [36, 21, 64, 24.5]
+    title: Work continued after the deadline
+    text: On four tasks, stopping the agent left its programs running. One continued writing files while the grader collected them. Freezing those processes at the deadline kept the submission fixed.
+    ref: [Section 6.2, 6]
+  - label: Agent
+    box: [36, 45.5, 64, 31.5]
+    title: The instructions disappeared
+    text: When a conversation grew long, the software shortened it and sometimes dropped the task description. We restored the original instructions after each summary.
+    measure: Tasks affected
+    values: [[Lost instructions, 11], [Lost notes, 3]]
+  - label: Grader
+    box: [36, 77, 64, 18]
+    title: The grader applied an unwritten rule
+    text: The butterfly example comes from a separate Windows task. In the Linux audit, we also found graders that rejected equivalent answers or awarded credit for placeholder work.
+    measure: Tasks affected
+    values: [[Equivalent answer rejected, 7], [Placeholder earned credit, 9]]
+takeaway: What changed after the repairs?
+insights:
+  - [Same models and tasks, 'We ran seven models on 71 Linux tasks before and after the repairs. We compared runs with matching random seeds and excluded invalid attempts. <a href="https://arxiv.org/pdf/2612.04609#page=5">Study design</a>']
+  - [A narrower gap, 'Qwen3.8-27B gained 8.4 percentage points, reaching 67.4%. That put it just 0.4 points behind GPT-6.1 Terra at 67.8%. <a href="https://arxiv.org/pdf/2612.04609#page=2">Model scores</a>']

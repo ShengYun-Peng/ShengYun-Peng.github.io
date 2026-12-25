@@ -1,0 +1,33 @@
+<div class="compact-demo">
+  {% if slug == 'diffusion-explainer' %}
+    <h3>Same noise, two prompts</h3>
+    <div class="prompt-pair">
+      <figure>
+        <img src="/images/projects/diffusion/bunny-40.jpg" width="256" height="256" loading="lazy" alt="Bunny prompt without the style phrase">
+        <figcaption>Original prompt</figcaption>
+      </figure>
+      <figure>
+        <img src="/images/projects/diffusion/bunny-style-40.jpg" width="256" height="256" loading="lazy" alt="Bunny prompt with the style phrase">
+        <figcaption>Style added</figcaption>
+      </figure>
+    </div>
+    <div class="diffusion-controls" hidden>
+      <label>Timestep <span aria-hidden="true">40</span>
+        <input type="range" min="10" max="50" step="10" value="40">
+      </label>
+    </div>
+  {% else %}
+    <h3>A panda playing guitar in a bamboo forest</h3>
+    <img src="/images/projects/diffusion/panda-50.jpg" width="256" height="256" loading="lazy" alt="Panda with an orange guitar">
+    <div class="diffusion-controls" hidden>
+      <label>Seed
+        <select name="seed"><option>1</option><option>2</option></select>
+      </label>
+      <label>Guidance scale
+        <select name="guidance"><option>0</option><option selected>7</option><option>20</option></select>
+      </label>
+    </div>
+  {% endif %}
+  <p role="status"></p>
+</div>
+<script type="module" src="{{ '/js/diffusion.js' | relative_url }}"></script>
