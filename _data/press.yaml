@@ -2,6 +2,18 @@
 # Fields: title, publisher, link, month, year, language (optional pill)
 # Keep each title self-contained and short enough to sit on one line.
 
+- title: "Class of 2026 Answers Calling to Serve Beyond the Lab"
+  publisher: Georgia Tech College of Computing
+  month: Dec.
+  year: 2026
+  link: https://www.cc.gatech.edu/news/class-2026-answers-calling-serve-beyond-lab
+
+- title: "Tech Graduate Finds His Strength through Research Deadlines and Deadlifts"
+  publisher: Georgia Tech College of Computing
+  month: Dec.
+  year: 2026
+  link: https://www.cc.gatech.edu/news/tech-graduate-finds-his-strength-through-research-deadlines-and-deadlifts
+
 - title: "Congratulations on presenting UNDREAM at PAKDD 2026"
   publisher: Georgia Tech CSE
   month: June
